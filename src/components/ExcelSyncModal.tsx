@@ -327,7 +327,7 @@ export const ExcelSyncModal: React.FC<Props> = ({
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                   mergeMode === "smart"
                     ? "bg-emerald-600 text-white shadow-xs"
-                    : "bg-white dark:bg-slate-850 border border-slate-250 dark:border-slate-750 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
+                    : "bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
                 }`}
               >
                 Smart Merge (Pertahankan Tagging)
@@ -338,7 +338,7 @@ export const ExcelSyncModal: React.FC<Props> = ({
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                   mergeMode === "replace"
                     ? "bg-amber-600 text-white shadow-xs"
-                    : "bg-white dark:bg-slate-850 border border-slate-250 dark:border-slate-750 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
+                    : "bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
                 }`}
               >
                 Timpa Total
@@ -491,7 +491,7 @@ export const ExcelSyncModal: React.FC<Props> = ({
                       </thead>
                       <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                         {previewMeters.slice(0, 15).map((m, idx) => (
-                          <tr key={idx} className="hover:bg-slate-50 dark:hover:bg-slate-850 font-mono text-[10px]">
+                          <tr key={idx} className="hover:bg-slate-50 dark:hover:bg-slate-800 font-mono text-[10px]">
                             <td className="px-2.5 py-1 text-slate-400 dark:text-slate-500">{idx + 1}</td>
                             <td className="px-2.5 py-1 font-bold text-slate-800 dark:text-slate-200">{m.idPelanggan}</td>
                             <td className="px-2.5 py-1 text-slate-700 dark:text-slate-300 font-sans">{m.namaPelanggan}</td>

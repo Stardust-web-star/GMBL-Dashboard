@@ -96,11 +96,11 @@ Format laporan analisis Anda dalam bahasa Indonesia yang formal, terstruktur, da
 
 Gunakan bahasa PLN yang teknis dan apresiatif. Singkat, padat, dan berdampak tinggi.`;
 
-      // Array of standard Gemini models
+      // Array of active Gemini models
       const candidateModels = [
-        "gemini-2.5-flash",
-        "gemini-2.0-flash",
-        "gemini-1.5-flash",
+        "gemini-3.8-flash",
+        "gemini-flash-latest",
+        "gemini-3.1-flash-lite",
       ];
 
       let lastError: any = null;

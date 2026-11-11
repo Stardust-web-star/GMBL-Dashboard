@@ -194,7 +194,7 @@ export const DataMeterTua: React.FC<Props> = ({
 
           <button
             onClick={handleExportCSV}
-            className="flex items-center space-x-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-850 px-4 py-2.5 text-xs font-bold text-slate-700 dark:text-slate-200 shadow-xs hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer active:scale-95"
+            className="flex items-center space-x-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-xs font-bold text-slate-700 dark:text-slate-200 shadow-xs hover:bg-slate-100 dark:hover:bg-slate-700 transition-all cursor-pointer active:scale-95"
           >
             <Download className="h-4 w-4 text-slate-500 dark:text-slate-400" />
             <span>Ekspor CSV</span>
@@ -279,7 +279,7 @@ export const DataMeterTua: React.FC<Props> = ({
               placeholder="Cari ID Pelanggan, Nama, No Meter, Agenda, Lokasi..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full text-xs p-2.5 border border-slate-200 dark:border-slate-750 rounded-xl bg-slate-50 dark:bg-slate-950/70 pl-10 pr-4 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white dark:focus:bg-slate-950"
+              className="w-full text-xs p-2.5 border border-slate-200 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-950/70 pl-10 pr-4 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white dark:focus:bg-slate-950"
             />
           </div>
 
@@ -288,7 +288,7 @@ export const DataMeterTua: React.FC<Props> = ({
             <select
               value={filterStatus}
               onChange={(e) => setFilterStatus(e.target.value)}
-              className="w-full text-xs p-2.5 border border-slate-200 dark:border-slate-750 rounded-xl bg-slate-50 dark:bg-slate-850 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+              className="w-full text-xs p-2.5 border border-slate-200 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500"
             >
               <option value="ALL">Semua Status</option>
               <option value="SELESAI">✓ SELESAI (HIJAU)</option>
@@ -302,7 +302,7 @@ export const DataMeterTua: React.FC<Props> = ({
             <select
               value={filterJenis}
               onChange={(e) => setFilterJenis(e.target.value)}
-              className="w-full text-xs p-2.5 border border-slate-200 dark:border-slate-750 rounded-xl bg-slate-50 dark:bg-slate-850 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+              className="w-full text-xs p-2.5 border border-slate-200 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500"
             >
               <option value="ALL">Semua Jenis Meter</option>
               <option value="PRA BAYAR">PRA BAYAR</option>
@@ -315,7 +315,7 @@ export const DataMeterTua: React.FC<Props> = ({
             <select
               value={filterPetugas}
               onChange={(e) => setFilterPetugas(e.target.value)}
-              className="w-full text-xs p-2.5 border border-slate-200 dark:border-slate-750 rounded-xl bg-slate-50 dark:bg-slate-850 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+              className="w-full text-xs p-2.5 border border-slate-200 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500"
             >
               <option value="ALL">Semua Petugas</option>
               {PETUGAS_LIST.map((p) => (
@@ -340,7 +340,7 @@ export const DataMeterTua: React.FC<Props> = ({
             paginatedMeters.map((m, idx) => {
               const isDone = m.status === "SELESAI";
               return (
-                <div key={m.id} className="p-4 space-y-2.5 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-850 transition-colors">
+                <div key={m.id} className="p-4 space-y-2.5 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-mono text-slate-500 font-bold">
                       #{startIndex + idx + 1} • {m.tanggal}
@@ -455,7 +455,7 @@ export const DataMeterTua: React.FC<Props> = ({
                   return (
                     <tr
                       key={m.id}
-                      className="hover:bg-slate-50 dark:hover:bg-slate-850/70 transition-colors"
+                      className="hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-colors"
                     >
                       <td className="px-4 py-3 text-slate-500">{startIndex + idx + 1}</td>
                       <td className="px-4 py-3 font-mono text-slate-500 dark:text-slate-400">{m.tanggal}</td>
@@ -583,7 +583,7 @@ export const DataMeterTua: React.FC<Props> = ({
             <button
               onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
               disabled={currentPage === 1}
-              className="rounded-lg border border-slate-200 dark:border-slate-750 bg-white dark:bg-slate-850 p-1.5 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-30 cursor-pointer"
+              className="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-1.5 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-30 cursor-pointer"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -593,7 +593,7 @@ export const DataMeterTua: React.FC<Props> = ({
             <button
               onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
               disabled={currentPage === totalPages}
-              className="rounded-lg border border-slate-200 dark:border-slate-750 bg-white dark:bg-slate-850 p-1.5 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-30 cursor-pointer"
+              className="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-1.5 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-30 cursor-pointer"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
@@ -604,7 +604,7 @@ export const DataMeterTua: React.FC<Props> = ({
       {/* Petugas Selection Modal Dialog when marking as SELESAI */}
       {meterToComplete && (
         <div className="fixed inset-0 z-[2000] flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs animate-in fade-in duration-200">
-          <div className="w-full max-w-lg rounded-2xl bg-white dark:bg-slate-900 shadow-2xl border border-slate-200 dark:border-slate-750 overflow-hidden text-slate-800 dark:text-slate-100 animate-in zoom-in-95 duration-200">
+          <div className="w-full max-w-lg rounded-2xl bg-white dark:bg-slate-900 shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden text-slate-800 dark:text-slate-100 animate-in zoom-in-95 duration-200">
             {/* Header */}
             <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 px-5 py-4">
               <div className="flex items-center space-x-2.5">
@@ -736,7 +736,7 @@ export const DataMeterTua: React.FC<Props> = ({
                     value={customNoMeterBaru}
                     onChange={(e) => setCustomNoMeterBaru(e.target.value)}
                     placeholder="Contoh: 37119200481"
-                    className="w-full rounded-lg border border-slate-200 dark:border-slate-750 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 text-xs font-mono text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:border-sky-500 focus:outline-none focus:ring-1 focus:ring-sky-500"
+                    className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 text-xs font-mono text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:border-sky-500 focus:outline-none focus:ring-1 focus:ring-sky-500"
                   />
                 </div>
                 <div>
@@ -748,7 +748,7 @@ export const DataMeterTua: React.FC<Props> = ({
                     value={customStandBongkar}
                     onChange={(e) => setCustomStandBongkar(e.target.value)}
                     placeholder="Contoh: 04891 kWh"
-                    className="w-full rounded-lg border border-slate-200 dark:border-slate-750 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 text-xs font-mono text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:border-sky-500 focus:outline-none focus:ring-1 focus:ring-sky-500"
+                    className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 text-xs font-mono text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:border-sky-500 focus:outline-none focus:ring-1 focus:ring-sky-500"
                   />
                 </div>
               </div>

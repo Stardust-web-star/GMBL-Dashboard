@@ -95,7 +95,7 @@ export const DokumenPrint: React.FC<Props> = ({
                   className={`cursor-pointer rounded-xl border p-2.5 text-xs transition-all ${
                     isSelected
                       ? "border-sky-500 bg-sky-50 dark:bg-sky-950/40 text-slate-900 dark:text-white font-medium shadow-xs"
-                      : "border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-850 hover:border-slate-300 dark:hover:border-slate-700"
+                      : "border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-slate-300 dark:hover:border-slate-700"
                   }`}
                 >
                   <p className="font-bold text-slate-900 dark:text-white truncate">{m.namaPelanggan}</p>

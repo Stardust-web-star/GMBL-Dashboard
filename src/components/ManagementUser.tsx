@@ -116,7 +116,7 @@ export const ManagementUser: React.FC<Props> = ({
                 const isMainAdmin = u.email.toLowerCase() === "fikiilham56@gmail.com";
 
                 return (
-                  <tr key={u.id} className="hover:bg-slate-50 dark:hover:bg-slate-850 transition-colors">
+                  <tr key={u.id} className="hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
                     <td className="px-5 py-4 font-bold text-slate-900 dark:text-white flex items-center space-x-2">
                       <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-sky-100 dark:bg-sky-950 border border-sky-300 dark:border-sky-500/30 text-xs text-sky-700 dark:text-sky-400 font-bold">
                         {u.name.substring(0, 2).toUpperCase()}

@@ -1678,7 +1678,7 @@ export const PetaLokasiMap: React.FC<Props> = ({
 
         {/* Selected Meter Quick Actions Overlay (Compact & Proportional for Mobile & Desktop) */}
         {selectedMeter && (
-          <div className="absolute bottom-3 sm:bottom-5 left-3 right-3 sm:left-1/2 sm:-translate-x-1/2 z-[1000] w-auto sm:w-full max-w-lg rounded-2xl border border-slate-200 dark:border-slate-750/90 bg-white/95 dark:bg-slate-900/95 p-3 sm:p-4 shadow-2xl backdrop-blur-xl text-slate-800 dark:text-slate-100 animate-in fade-in slide-in-from-bottom-3 duration-200">
+          <div className="absolute bottom-3 sm:bottom-5 left-3 right-3 sm:left-1/2 sm:-translate-x-1/2 z-[1000] w-auto sm:w-full max-w-lg rounded-2xl border border-slate-200 dark:border-slate-700/90 bg-white/95 dark:bg-slate-900/95 p-3 sm:p-4 shadow-2xl backdrop-blur-xl text-slate-800 dark:text-slate-100 animate-in fade-in slide-in-from-bottom-3 duration-200">
             {/* Mobile Sheet Drag Indicator */}
             <div className="sm:hidden -mt-0.5 mb-1.5 flex justify-center">
               <div className="w-8 h-1 bg-slate-300 dark:bg-slate-700 rounded-full" />
@@ -1834,7 +1834,7 @@ export const PetaLokasiMap: React.FC<Props> = ({
         {/* Petugas Selection Modal Dialog when marking as SELESAI */}
         {meterToComplete && (
           <div className="fixed inset-0 z-[2000] flex items-center justify-center bg-slate-950/75 p-4 backdrop-blur-xs animate-in fade-in duration-200">
-            <div className="w-full max-w-lg rounded-2xl bg-white dark:bg-slate-900 shadow-2xl border border-slate-200 dark:border-slate-750 overflow-hidden text-slate-800 dark:text-slate-100 animate-in zoom-in-95 duration-200">
+            <div className="w-full max-w-lg rounded-2xl bg-white dark:bg-slate-900 shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden text-slate-800 dark:text-slate-100 animate-in zoom-in-95 duration-200">
               {/* Header */}
               <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 px-5 py-4 text-slate-900 dark:text-white">
                 <div className="flex items-center space-x-2.5">
@@ -2021,7 +2021,7 @@ export const PetaLokasiMap: React.FC<Props> = ({
 
         {/* Mobile Google Maps Bottom Sheet Drawer for Meter List */}
         {mobileListOpen && (
-          <div className="lg:hidden fixed inset-x-0 bottom-0 top-16 z-[1200] flex flex-col bg-white dark:bg-slate-900 rounded-t-3xl shadow-2xl border-t border-slate-200 dark:border-slate-750 text-slate-800 dark:text-slate-100 animate-in slide-in-from-bottom duration-200">
+          <div className="lg:hidden fixed inset-x-0 bottom-0 top-16 z-[1200] flex flex-col bg-white dark:bg-slate-900 rounded-t-3xl shadow-2xl border-t border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 animate-in slide-in-from-bottom duration-200">
             {/* Grab Handle */}
             <div className="pt-3 pb-1 flex justify-center cursor-pointer" onClick={() => setMobileListOpen(false)}>
               <div className="w-12 h-1.5 bg-slate-300 dark:bg-slate-700 rounded-full" />
@@ -2065,7 +2065,7 @@ export const PetaLokasiMap: React.FC<Props> = ({
                         className={`cursor-pointer rounded-2xl border p-3 transition-all active:scale-98 ${
                           isSelected
                             ? "border-sky-500 bg-sky-50 dark:bg-sky-950/40 shadow-xs"
-                            : "border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-850 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800"
+                            : "border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700"
                         }`}
                       >
                         <div className="flex items-center justify-between">
@@ -2094,7 +2094,7 @@ export const PetaLokasiMap: React.FC<Props> = ({
                   {visibleCount < filteredMeters.length && (
                     <button
                       onClick={() => setVisibleCount((prev) => prev + 100)}
-                      className="w-full py-2.5 text-xs font-bold text-sky-600 dark:text-sky-400 bg-slate-100 dark:bg-slate-800 rounded-xl mt-2 hover:bg-slate-200 dark:hover:bg-slate-750 border border-slate-200 dark:border-slate-700 cursor-pointer"
+                      className="w-full py-2.5 text-xs font-bold text-sky-600 dark:text-sky-400 bg-slate-100 dark:bg-slate-800 rounded-xl mt-2 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 cursor-pointer"
                     >
                       Tampilkan Lebih Banyak ({visibleCount} dari {filteredMeters.length})
                     </button>
@@ -2108,7 +2108,7 @@ export const PetaLokasiMap: React.FC<Props> = ({
         {/* Mobile Filter Sheet Modal */}
         {mobileFilterModalOpen && (
           <div className="lg:hidden fixed inset-0 z-[1300] flex items-end sm:items-center justify-center bg-slate-950/75 p-0 sm:p-4 backdrop-blur-xs animate-in fade-in duration-200">
-            <div className="w-full sm:max-w-md bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl border border-slate-200 dark:border-slate-750 text-slate-800 dark:text-slate-100 animate-in slide-in-from-bottom sm:zoom-in-95 duration-200">
+            <div className="w-full sm:max-w-md bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 animate-in slide-in-from-bottom sm:zoom-in-95 duration-200">
               <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
                 <div className="flex items-center space-x-2">
                   <SlidersHorizontal className="h-4 w-4 text-sky-600 dark:text-sky-400" />
@@ -2134,7 +2134,7 @@ export const PetaLokasiMap: React.FC<Props> = ({
                         className={`py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
                           filterStatus === st
                             ? "bg-sky-600 text-white border-sky-500 shadow-xs"
-                            : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-750 hover:text-slate-900 dark:hover:text-white"
+                            : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-white"
                         }`}
                       >
                         {st === "ALL" ? "Semua" : st === "SELESAI" ? "✓ Selesai" : "! Belum"}
@@ -2174,7 +2174,7 @@ export const PetaLokasiMap: React.FC<Props> = ({
                         className={`py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
                           filterJenis === item.val
                             ? "bg-sky-600 text-white border-sky-500 shadow-xs"
-                            : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-750 hover:text-slate-900 dark:hover:text-white"
+                            : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-white"
                         }`}
                       >
                         {item.label}
@@ -2193,7 +2193,7 @@ export const PetaLokasiMap: React.FC<Props> = ({
                     setFilterJenis("ALL");
                     setSearchTerm("");
                   }}
-                  className="flex-1 py-2.5 rounded-xl border border-slate-300 dark:border-slate-750 bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-750 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
+                  className="flex-1 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
                 >
                   Reset
                 </button>

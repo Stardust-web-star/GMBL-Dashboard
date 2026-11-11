@@ -43,7 +43,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
           <span>Install Aplikasi HP</span>
         </button>
       ) : variant === "banner" ? (
-        <div className={`flex flex-col sm:flex-row items-center justify-between gap-3 p-3.5 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-850 to-blue-950 text-white border border-blue-500/30 shadow-lg ${className}`}>
+        <div className={`flex flex-col sm:flex-row items-center justify-between gap-3 p-3.5 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-800 to-blue-950 text-white border border-blue-500/30 shadow-lg ${className}`}>
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-tr from-amber-500 to-orange-600 text-white shadow-md">
               <Smartphone className="h-5 w-5" />
