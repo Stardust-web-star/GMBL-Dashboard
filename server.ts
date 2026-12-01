@@ -16,7 +16,7 @@ async function startServer() {
 
   // API Health Endpoint
   app.get("/api/health", (req, res) => {
-    res.json({ status: "ok", app: "GMBL - Ganti Meter Baguala", version: "1.0.0" });
+    res.json({ status: "ok", app: "GM Mobile - Ganti Meter Mobile", version: "1.0.0" });
   });
 
   // AI Analysis Endpoint for Menu 4 (Informasi)
@@ -32,7 +32,7 @@ async function startServer() {
         ? [...officerStats].sort((a, b) => (a.selesai || 0) - (b.selesai || 0))[0]
         : { name: "Petugas Lapangan", selesai: 0 };
 
-      return `## LAPORAN ANALISIS OPERASIONAL GMBL (GANTI METER BAGUALA)
+      return `## LAPORAN ANALISIS OPERASIONAL GM Mobile (GANTI METER MOBILE)
 **Unit Layanan Pelanggan (ULP) Baguala - Transaksi Energi**
 
 ### 1. 📊 Evaluasi Pencapaian & Progres Lapangan
@@ -53,8 +53,8 @@ async function startServer() {
 ### 4. 💡 Rekomendasi Strategis & Action Plan JTC Transaksi Energi
 1. **Penerapan Sistem Klasterisasi Harian:** Fokuskan seluruh regu pada satu zona per hari (misal: Sektor Passo-Lateri diselesaikan tuntas sebelum berpindah ke Sektor Salahutu) guna meminimalkan *travelling time*.
 2. **Prioritas Meter Macet & Error:** Dahulukan penggantian meter kategori *Meter Gangguan/Error* untuk mencegah kerugian kWh tak tertagih.
-3. **Validasi Real-Time Stand Bongkar:** Wajibkan input stand bongkar dan dokumentasi foto di aplikasi GMBL tepat saat meter lama diturunkan untuk mencegah sengketa rekening.
-4. **Monitoring Berkala Dashboard GMBL:** Manfaatkan peta interaktif dan modul cetak berita acara otomatis untuk mempercepat rekonsiliasi administrasi harian.`;
+3. **Validasi Real-Time Stand Bongkar:** Wajibkan input stand bongkar dan dokumentasi foto di aplikasi GM Mobile tepat saat meter lama diturunkan untuk mencegah sengketa rekening.
+4. **Monitoring Berkala Dashboard GM Mobile:** Manfaatkan peta interaktif dan modul cetak berita acara otomatis untuk mempercepat rekonsiliasi administrasi harian.`;
     };
 
     try {
@@ -72,7 +72,7 @@ async function startServer() {
         },
       });
 
-      const prompt = `Anda adalah seorang Konsultan Senior Efisiensi Operasional PLN Transaksi Energi Unit Pemeliharaan Meter Baguala (GMBL - Ganti Meter Baguala).
+      const prompt = `Anda adalah seorang Konsultan Senior Efisiensi Operasional PLN Transaksi Energi Unit Pemeliharaan Meter Baguala (GM Mobile - Ganti Meter Mobile).
 Berikan analisis teknis strategis, mendalam, profesional, dan terstruktur berdasarkan data pemeliharaan meter tua terkini berikut:
 
 RINGKASAN METRICS:
@@ -160,7 +160,7 @@ Gunakan bahasa PLN yang teknis dan apresiatif. Singkat, padat, dan berdampak tin
   }
 
   app.listen(PORT, "0.0.0.0", () => {
-    console.log(`Server GMBL running on http://0.0.0.0:${PORT}`);
+    console.log(`Server GM Mobile running on http://0.0.0.0:${PORT}`);
   });
 }
 

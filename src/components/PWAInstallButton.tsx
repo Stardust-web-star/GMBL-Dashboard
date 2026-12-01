@@ -51,7 +51,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
             <div>
               <p className="text-xs font-extrabold text-white">Akses Cepat Langsung dari HP!</p>
               <p className="text-[11px] text-slate-300">
-                Jadikan GMBL sebagai aplikasi Android / Shortcut Layar Utama tanpa perlu download di Play Store.
+                Jadikan GM Mobile sebagai aplikasi Android / Shortcut Layar Utama tanpa perlu download di Play Store.
               </p>
             </div>
           </div>
@@ -87,7 +87,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                 </div>
                 <div>
                   <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
-                    Pasang Aplikasi GMBL di HP
+                    Pasang Aplikasi GM Mobile di HP
                   </h3>
                   <p className="text-[11px] text-slate-500 dark:text-slate-400">
                     Shortcut resmi Layar Utama Smartphone
@@ -126,7 +126,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                   <li className="flex items-start gap-2.5">
                     <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-500 text-[11px] font-black text-white">3</span>
                     <span>
-                      Ketik <strong>Tambah</strong> di sudut kanan atas. Aplikasi GMBL akan langsung muncul di layar HP Anda!
+                      Ketik <strong>Tambah</strong> di sudut kanan atas. Aplikasi GM Mobile akan langsung muncul di layar HP Anda!
                     </span>
                   </li>
                 </ol>

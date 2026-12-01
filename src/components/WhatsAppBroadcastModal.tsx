@@ -81,7 +81,7 @@ export const WhatsAppBroadcastModal: React.FC<WhatsAppBroadcastModalProps> = ({
     const headerPrefix = customHeaderNote.trim() ? `📌 *CATATAN PENTING:* ${customHeaderNote.trim()}\n\n` : "";
 
     if (activeType === "ringkasan") {
-      text = `⚡ *LAPORAN HARIAN GANTI METER TUA (GMBL)*
+      text = `⚡ *LAPORAN HARIAN GANTI METER TUA (GM Mobile)*
 📍 *PLN ULP BAGUALA - AMBON*
 🗓️ Tanggal: ${todayStr}
 

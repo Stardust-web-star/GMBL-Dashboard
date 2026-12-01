@@ -133,11 +133,13 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <div className="flex items-center gap-3 min-w-0">
                   <GMBLLogo size="md" showGlow={true} />
                   <div className="flex flex-col truncate">
-                    <span className="text-slate-900 dark:text-white font-extrabold leading-none tracking-tight text-base flex items-center gap-1.5">
-                      GMBL <Zap className="h-3.5 w-3.5 text-amber-500 dark:text-amber-400 fill-amber-500 dark:fill-amber-400 inline" />
+                    <span className="text-slate-900 dark:text-white font-extrabold leading-none tracking-tight text-base flex items-center gap-1">
+                      <span>GM</span>
+                      <Zap className="h-3.5 w-3.5 text-amber-500 dark:text-amber-400 fill-amber-500 dark:fill-amber-400 inline shrink-0" />
+                      <span className="text-sky-700 dark:text-sky-400">Mobile</span>
                     </span>
                     <span className="text-[10px] text-slate-500 dark:text-slate-400 mt-1 uppercase tracking-wider font-semibold truncate">
-                      Ganti Meter Baguala
+                      Ganti Meter Mobile
                     </span>
                   </div>
                 </div>
@@ -284,11 +286,13 @@ export const Navbar: React.FC<NavbarProps> = ({
                   exit={{ opacity: 0, x: -10 }}
                   className="flex flex-col truncate"
                 >
-                  <span className="text-slate-900 dark:text-white font-extrabold leading-none tracking-tight text-lg flex items-center gap-1.5">
-                    GMBL <Zap className="h-3.5 w-3.5 text-amber-500 dark:text-amber-400 fill-amber-500 dark:fill-amber-400 inline" />
+                  <span className="text-slate-900 dark:text-white font-extrabold leading-none tracking-tight text-lg flex items-center gap-1">
+                    <span>GM</span>
+                    <Zap className="h-3.5 w-3.5 text-amber-500 dark:text-amber-400 fill-amber-500 dark:fill-amber-400 inline shrink-0" />
+                    <span className="text-sky-700 dark:text-sky-400">Mobile</span>
                   </span>
                   <span className="text-[10px] text-slate-500 dark:text-slate-400 mt-1 uppercase tracking-wider font-semibold truncate">
-                    Ganti Meter Baguala
+                    Ganti Meter Mobile
                   </span>
                 </motion.div>
               )}

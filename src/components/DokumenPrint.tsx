@@ -10,8 +10,10 @@ import {
   ShieldCheck,
   QrCode,
   UserCheck,
+  Presentation,
 } from "lucide-react";
 import { MeterRecord } from "../types";
+import { IG2027Modal } from "./IG2027Modal";
 
 interface Props {
   meters: MeterRecord[];
@@ -26,6 +28,7 @@ export const DokumenPrint: React.FC<Props> = ({
 }) => {
   const [docType, setDocType] = useState<"pk" | "ba" | "st">("pk");
   const [searchTerm, setSearchTerm] = useState("");
+  const [isIgModalOpen, setIsIgModalOpen] = useState(false);
 
   const filteredMeters = meters.filter(
     (m) =>
@@ -54,7 +57,15 @@ export const DokumenPrint: React.FC<Props> = ({
           </p>
         </div>
 
-        <div className="flex items-center space-x-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <button
+            onClick={() => setIsIgModalOpen(true)}
+            className="flex items-center space-x-2 rounded-xl bg-amber-600 px-4 py-2.5 text-xs font-bold text-white shadow-md shadow-amber-600/30 hover:bg-amber-500 transition-all cursor-pointer active:scale-95"
+          >
+            <Presentation className="h-4 w-4" />
+            <span>PPT / PDF IG 2027</span>
+          </button>
+
           <button
             onClick={handlePrint}
             disabled={!activeMeter}
@@ -314,6 +325,12 @@ export const DokumenPrint: React.FC<Props> = ({
           Tidak ada data meter yang dipilih untuk dicetak.
         </div>
       )}
+
+      <IG2027Modal
+        isOpen={isIgModalOpen}
+        onClose={() => setIsIgModalOpen(false)}
+        meters={meters}
+      />
     </div>
   );
 };

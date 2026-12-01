@@ -1,87 +1,31 @@
 <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="blueGearGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#00E5FF" />
-      <stop offset="50%" stop-color="#0084FF" />
-      <stop offset="100%" stop-color="#0052D4" />
+    <linearGradient id="pinGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#0ea5e9" />
+      <stop offset="50%" stop-color="#0369a1" />
+      <stop offset="100%" stop-color="#0c3c78" />
     </linearGradient>
-
-    <linearGradient id="orangeGearGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFD54F" />
-      <stop offset="50%" stop-color="#FF9100" />
-      <stop offset="100%" stop-color="#DD2C00" />
-    </linearGradient>
-
-    <linearGradient id="boltGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#00F2FE" />
-      <stop offset="50%" stop-color="#38BDF8" />
-      <stop offset="100%" stop-color="#0284C7" />
-    </linearGradient>
-
-    <linearGradient id="meterBodyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#1E293B" />
-      <stop offset="100%" stop-color="#0F172A" />
-    </linearGradient>
-
-    <linearGradient id="screenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#38BDF8" />
-      <stop offset="100%" stop-color="#0284C7" />
+    <linearGradient id="swooshGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="100%" stop-color="#f59e0b" />
     </linearGradient>
   </defs>
-
-  <!-- Outer Dark Ring Backing -->
-  <circle cx="100" cy="100" r="92" fill="#0B1329" stroke="#1E293B" stroke-width="4" />
-
-  <!-- LEFT HALF GEAR (Cyan/Blue) -->
-  <g id="left-gear">
-    <path
-      d="M 100 16 A 84 84 0 0 0 16 100 A 84 84 0 0 0 100 184 L 100 160 A 60 60 0 0 1 40 100 A 60 60 0 0 1 100 40 Z"
-      fill="url(#blueGearGrad)"
-    />
-    <rect x="19" y="47" width="16" height="16" rx="4" fill="url(#blueGearGrad)" transform="rotate(210 27 55)" />
-    <rect x="2" y="92" width="16" height="16" rx="4" fill="url(#blueGearGrad)" transform="rotate(234 10 100)" />
-    <rect x="5" y="138" width="16" height="16" rx="4" fill="url(#blueGearGrad)" transform="rotate(258 13 146)" />
-    <rect x="28" y="177" width="16" height="16" rx="4" fill="url(#blueGearGrad)" transform="rotate(282 36 185)" />
-    <rect x="68" y="196" width="16" height="16" rx="4" fill="url(#blueGearGrad)" transform="rotate(306 76 204)" />
-    <rect x="114" y="192" width="16" height="16" rx="4" fill="url(#blueGearGrad)" transform="rotate(330 122 200)" />
-  </g>
-
-  <!-- RIGHT HALF GEAR (Orange/Gold) -->
-  <g id="right-gear">
-    <path
-      d="M 100 16 A 84 84 0 0 1 184 100 A 84 84 0 0 1 100 184 L 100 160 A 60 60 0 0 0 160 100 A 60 60 0 0 0 100 40 Z"
-      fill="url(#orangeGearGrad)"
-    />
-    <rect x="165" y="47" width="16" height="16" rx="4" fill="url(#orangeGearGrad)" transform="rotate(30 173 55)" />
-    <rect x="182" y="92" width="16" height="16" rx="4" fill="url(#orangeGearGrad)" transform="rotate(54 190 100)" />
-    <rect x="179" y="138" width="16" height="16" rx="4" fill="url(#orangeGearGrad)" transform="rotate(78 187 146)" />
-    <rect x="156" y="177" width="16" height="16" rx="4" fill="url(#orangeGearGrad)" transform="rotate(102 164 185)" />
-    <rect x="116" y="196" width="16" height="16" rx="4" fill="url(#orangeGearGrad)" transform="rotate(126 124 204)" />
-    <rect x="70" y="192" width="16" height="16" rx="4" fill="url(#orangeGearGrad)" transform="rotate(150 78 200)" />
-  </g>
-
-  <!-- CENTER ELECTRIC METER -->
-  <g id="electric-meter">
-    <rect x="58" y="52" width="84" height="98" rx="18" fill="url(#meterBodyGrad)" stroke="#38BDF8" stroke-width="4" />
-    <rect x="68" y="64" width="64" height="34" rx="8" fill="#0F172A" stroke="#1E293B" stroke-width="2" />
-    <rect x="74" y="72" width="9" height="18" rx="2" fill="url(#screenGrad)" />
-    <rect x="86" y="72" width="9" height="18" rx="2" fill="url(#screenGrad)" />
-    <rect x="98" y="72" width="9" height="18" rx="2" fill="url(#screenGrad)" />
-    <rect x="110" y="72" width="9" height="18" rx="2" fill="url(#screenGrad)" />
-    <rect x="122" y="72" width="4" height="18" rx="1" fill="#334155" />
-
-    <rect x="70" y="106" width="16" height="7" rx="2" fill="#475569" />
-    <rect x="92" y="106" width="16" height="7" rx="2" fill="#475569" />
-    <rect x="114" y="106" width="16" height="7" rx="2" fill="#FF9100" />
-
-    <circle cx="100" cy="131" r="11" fill="#FF9100" stroke="#FFF" stroke-width="1.5" />
-    <path d="M 101 123 L 95 132 L 100 132 L 99 139 L 105 130 L 100 130 Z" fill="#FFF" />
-  </g>
-
-  <!-- TOP LIGHTNING BOLT -->
-  <g id="top-lightning">
-    <path d="M 106 2 L 88 32 L 100 32 L 93 56 L 115 24 L 102 24 Z" fill="url(#boltGrad)" stroke="#FFF" stroke-width="1.5" />
-    <circle cx="80" cy="14" r="3" fill="#00E5FF" />
-    <circle cx="122" cy="12" r="2.5" fill="#FFC107" />
-  </g>
+  <rect width="200" height="200" rx="44" fill="#ffffff" />
+  <!-- Tilted Map Base -->
+  <path d="M 32 162 L 56 122 L 144 122 L 168 162 Q 170 172 158 172 L 42 172 Q 30 172 32 162 Z" fill="#e2e8f0" stroke="#0c3c78" stroke-width="6" stroke-linejoin="round" />
+  <path d="M 48 158 L 62 132 L 94 132 L 80 158 Z" fill="#4ade80" />
+  <path d="M 108 132 L 138 132 L 152 158 L 122 158 Z" fill="#4ade80" />
+  <path d="M 86 164 L 100 146 L 118 164 Z" fill="#38bdf8" />
+  <!-- Blue Map Pin -->
+  <path d="M 100 16 C 69 16 44 41 44 72 C 44 108 100 152 100 152 C 100 152 156 108 156 72 C 156 41 131 16 100 16 Z" fill="url(#pinGrad)" />
+  <!-- White kWh Meter Body -->
+  <rect x="68" y="42" width="64" height="60" rx="10" fill="#ffffff" />
+  <rect x="76" y="50" width="48" height="24" rx="5" fill="#e0f2fe" stroke="#0c3c78" stroke-width="3.5" />
+  <text x="100" y="67" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="14" fill="#0c3c78">kWh</text>
+  <circle cx="80" cy="84" r="3" fill="#0c3c78" />
+  <circle cx="80" cy="93" r="2.2" fill="#0c3c78" />
+  <rect x="90" y="81.5" width="32" height="4.5" rx="2" fill="#0c3c78" />
+  <rect x="90" y="90.5" width="32" height="4.5" rx="2" fill="#0c3c78" />
+  <!-- Golden Yellow Swoosh -->
+  <path d="M 46 174 C 122 154 186 104 164 60 C 172 98 112 146 46 174 Z" fill="url(#swooshGrad)" />
 </svg>

@@ -14,8 +14,8 @@ export default defineConfig(() => {
         includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'icon.svg'],
         manifest: {
           id: '/',
-          name: 'GMBL - Ganti Meter Baguala',
-          short_name: 'GMBL PLN',
+          name: 'GM Mobile - Ganti Meter Mobile',
+          short_name: 'GM Mobile',
           description: 'Sistem Terpadu Monitoring & Rekap kWh Meter Tua ULP Baguala PLN JTC Transaksi Energi',
           theme_color: '#0f172a',
           background_color: '#0f172a',

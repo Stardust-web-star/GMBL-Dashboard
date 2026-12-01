@@ -26,10 +26,12 @@ import {
   Check,
   ListFilter,
   MessageSquare,
+  Presentation,
 } from "lucide-react";
 import { MeterRecord, PETUGAS_LIST } from "../types";
 import { useTheme } from "../context/ThemeContext";
 import { WhatsAppBroadcastModal } from "./WhatsAppBroadcastModal";
+import { IG2027Modal } from "./IG2027Modal";
 
 interface Props {
   meters: MeterRecord[];
@@ -45,6 +47,7 @@ export const InformasiAnalytics: React.FC<Props> = ({ meters }) => {
 
   const [isWaModalOpen, setIsWaModalOpen] = useState(false);
   const [waInitialType, setWaInitialType] = useState<"ringkasan" | "petugas" | "analisis" | "pelanggan">("ringkasan");
+  const [isIgModalOpen, setIsIgModalOpen] = useState(false);
 
   // Compute Metrics
   const totalMeters = meters.length;
@@ -180,7 +183,7 @@ export const InformasiAnalytics: React.FC<Props> = ({ meters }) => {
       ? [...officers].sort((a, b) => (a.Selesai || a.selesai || 0) - (b.Selesai || b.selesai || 0))[0]
       : { name: "Petugas Lapangan", Selesai: 0 };
 
-    return `## LAPORAN ANALISIS OPERASIONAL GMBL (GANTI METER BAGUALA)
+    return `## LAPORAN ANALISIS OPERASIONAL GM Mobile (GANTI METER MOBILE)
 **Unit Layanan Pelanggan (ULP) Baguala - Transaksi Energi**
 
 ### 1. 📊 Evaluasi Pencapaian & Progres Lapangan
@@ -201,8 +204,8 @@ export const InformasiAnalytics: React.FC<Props> = ({ meters }) => {
 ### 4. 💡 Rekomendasi Strategis & Action Plan JTC Transaksi Energi
 1. **Penerapan Sistem Klasterisasi Harian:** Fokuskan seluruh regu pada satu zona per hari (misal: Sektor Passo-Lateri diselesaikan tuntas sebelum berpindah) guna meminimalkan *travelling time*.
 2. **Prioritas Meter Macet & Error:** Dahulukan penggantian meter kategori *Meter Gangguan/Error* untuk mencegah kerugian kWh tak tertagih.
-3. **Validasi Real-Time Stand Bongkar:** Wajibkan input stand bongkar dan dokumentasi foto di aplikasi GMBL tepat saat meter lama diturunkan untuk mencegah sengketa rekening.
-4. **Monitoring Berkala Dashboard GMBL:** Manfaatkan peta interaktif dan modul cetak berita acara otomatis untuk mempercepat rekonsiliasi administrasi harian.`;
+3. **Validasi Real-Time Stand Bongkar:** Wajibkan input stand bongkar dan dokumentasi foto di aplikasi GM Mobile tepat saat meter lama diturunkan untuk mencegah sengketa rekening.
+4. **Monitoring Berkala Dashboard GM Mobile:** Manfaatkan peta interaktif dan modul cetak berita acara otomatis untuk mempercepat rekonsiliasi administrasi harian.`;
   };
 
   // Call AI Endpoint
@@ -266,7 +269,7 @@ export const InformasiAnalytics: React.FC<Props> = ({ meters }) => {
         <div>
           <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center space-x-2">
             <BarChart3 className="h-6 w-6 text-sky-600 dark:text-sky-400" />
-            <span>Informasi & Analisis Strategis GMBL</span>
+            <span>Informasi & Analisis Strategis GM Mobile</span>
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400">
             Analitik komprehensif kinerja penggantian meter tua & Rekomendasi Operasional AI PLN Baguala
@@ -274,6 +277,14 @@ export const InformasiAnalytics: React.FC<Props> = ({ meters }) => {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <button
+            onClick={() => setIsIgModalOpen(true)}
+            className="flex items-center space-x-2 rounded-xl bg-amber-600 px-4 py-2.5 text-xs font-bold text-white shadow-md shadow-amber-900/20 hover:bg-amber-500 transition-all cursor-pointer active:scale-95"
+          >
+            <Presentation className="h-4 w-4" />
+            <span>PPT / PDF IG 2027</span>
+          </button>
+
           <button
             onClick={() => {
               setWaInitialType("ringkasan");
@@ -540,7 +551,7 @@ export const InformasiAnalytics: React.FC<Props> = ({ meters }) => {
         <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-xs flex flex-col justify-between h-full">
           <div>
             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Target Penyelesaian GMBL
+              Target Penyelesaian GM Mobile
             </h3>
             <p className="text-xs text-slate-400 dark:text-slate-500 mt-0.5">Rasio Penggantian Meter Tua Baguala</p>
           </div>
@@ -927,6 +938,12 @@ export const InformasiAnalytics: React.FC<Props> = ({ meters }) => {
         meters={meters || []}
         aiAnalysis={aiAnalysis}
         initialType={waInitialType}
+      />
+
+      <IG2027Modal
+        isOpen={isIgModalOpen}
+        onClose={() => setIsIgModalOpen(false)}
+        meters={meters || []}
       />
     </div>
   );
