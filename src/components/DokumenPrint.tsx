@@ -167,25 +167,32 @@ export const DokumenPrint: React.FC<Props> = ({
       {activeMeter ? (
         <div className="mx-auto max-w-4xl bg-white text-slate-900 p-8 sm:p-12 shadow-2xl rounded-xl border border-slate-300 print:border-none print:shadow-none print:p-0">
           {/* PLN Official Header */}
-          <div className="border-b-4 border-slate-900 pb-4 mb-6 flex items-center justify-between">
-            <div className="flex items-center space-x-4">
-              <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-cyan-600 text-white font-extrabold text-xl">
-                PLN
-              </div>
-              <div>
-                <h1 className="text-base font-black tracking-tight text-slate-900 uppercase">
-                  PT PLN (PERSERO) UNIT INDUK DISTRIBUSI MALUKU & MALUKU UTARA
+          <div className="border-b-4 border-slate-900 pb-4 mb-6 flex items-center justify-between gap-4">
+            <div className="flex items-center gap-4">
+              {/* Official PLN Logo */}
+              <img
+                src="/assets/aistudio/Logo_PLN_67ac91e8.png"
+                alt="Logo PT PLN (Persero)"
+                className="h-[74px] w-auto object-contain shrink-0 select-none"
+              />
+
+              <div className="leading-snug">
+                <h1 className="text-[15px] sm:text-base font-black tracking-tight text-slate-950 uppercase leading-tight">
+                  PT PLN (PERSERO) UID MALUKU &amp; MALUKU UTARA
                 </h1>
-                <h2 className="text-xs font-extrabold text-slate-700">
-                  UP3 AMBON - ULP BAGUALA • JTC TRANSAKSI ENERGI
+                <h2 className="text-[12.5px] sm:text-[13px] font-bold tracking-tight text-slate-800 uppercase mt-0.5">
+                  UP3 AMBON — ULP BAGUALA
                 </h2>
-                <p className="text-[10px] text-slate-500">
+                <p className="text-[11px] text-slate-500 mt-0.5 leading-snug">
                   Jalan Waitatiri Raya, Suli, Kec. Salahutu, Kota Ambon, Maluku
+                </p>
+                <p className="text-[11px] text-slate-500 leading-snug">
+                  pln123@pln.co.id
                 </p>
               </div>
             </div>
 
-            <div className="text-right text-[10px] font-mono text-slate-600">
+            <div className="shrink-0 text-right text-[10px] font-mono text-slate-600">
               <p>Nomor Agenda: <strong>{activeMeter.noAgenda}</strong></p>
               <p>Tanggal: <strong>{activeMeter.tanggal}</strong></p>
               <p>Status: <strong className="text-cyan-800">{activeMeter.status}</strong></p>
