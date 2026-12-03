@@ -19,12 +19,14 @@ import {
   Zap,
   ShieldCheck,
   RefreshCw,
+  FileCheck2,
 } from "lucide-react";
 import { UserAccount } from "../types";
 
 export type MenuTab =
   | "peta"
   | "data"
+  | "filter-idpel"
   | "input"
   | "informasi"
   | "dokumen"
@@ -70,6 +72,13 @@ export const Navbar: React.FC<NavbarProps> = ({
       icon: Table,
       badge: `${completedCount}/${completedCount + pendingCount}`,
       badgeColor: "bg-blue-600/30 text-blue-300 border border-blue-500/40",
+    },
+    {
+      id: "filter-idpel" as MenuTab,
+      label: "Filter ID Pel",
+      icon: FileCheck2,
+      badge: "EXCEL",
+      badgeColor: "bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30",
     },
     {
       id: "input" as MenuTab,
@@ -508,10 +517,11 @@ export const TopHeader: React.FC<{
   const titles: Record<MenuTab, string> = {
     peta: "1. Peta Lokasi Meter Tua",
     data: "2. Data Meter Tua",
-    input: "3. Input Data Ganti Meter",
-    informasi: "4. Informasi & AI Analytics",
-    dokumen: "5. Dokumen & Surat PK",
-    users: "6. Management User Admin",
+    "filter-idpel": "3. Filter & Validasi ID Pel (Excel)",
+    input: "4. Input Data Ganti Meter",
+    informasi: "5. Informasi & AI Analytics",
+    dokumen: "6. Dokumen & Surat PK",
+    users: "7. Management User Admin",
   };
 
   const todayDateStr = new Date().toLocaleDateString("id-ID", {

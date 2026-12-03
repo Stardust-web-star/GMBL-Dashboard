@@ -99,6 +99,7 @@ function sanitizeMeterForFirestore(m: MeterRecord): Record<string, any> {
     gantiMeter: m.gantiMeter || "METER TUA",
     petugas: m.petugas || "",
     status: m.status || "BELUM",
+    kendala: m.kendala || "",
     pnj: m.pnj || "",
     latitude: parseCoordinate(m.latitude) ?? -3.626,
     longitude: parseCoordinate(m.longitude) ?? 128.243,
@@ -195,6 +196,21 @@ export async function batchSyncMetersToFirestore(meters: MeterRecord[]): Promise
         await new Promise((resolve) => setTimeout(resolve, 80));
       }
     }
+
+    const lastMeter = modified[modified.length - 1];
+    await setDoc(
+      doc(db, "sync_state", "latest_update"),
+      {
+        lastMeterId: lastMeter?.id || lastMeter?.idPelanggan || "batch",
+        batchCount: modified.length,
+        updatedAt: new Date().toISOString(),
+        source:
+          typeof window !== "undefined" && window.location.hostname.includes("vercel")
+            ? "Vercel"
+            : "Google AI Studio",
+      },
+      { merge: true }
+    );
   } catch (error) {
     handleFirestoreError(error, OperationType.WRITE, COLLECTION_NAME);
   }

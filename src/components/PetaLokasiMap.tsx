@@ -823,6 +823,12 @@ export const PetaLokasiMap: React.FC<Props> = ({
             cached.marker.setIcon(getMeterIcon(m.status, isPrabayar));
             cached.status = m.status;
             cached.jenis = m.jenis;
+            cached.marker.off("click").on("click", () => {
+              setSelectedMeter(m);
+              if (mapInstanceRef.current) {
+                mapInstanceRef.current.panTo([lat, lng], { animate: true });
+              }
+            });
           }
           markersList.push(cached.marker);
         } else {

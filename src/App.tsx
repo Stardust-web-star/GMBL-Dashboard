@@ -36,6 +36,7 @@ import { InformasiAnalytics } from "./components/InformasiAnalytics";
 import { DokumenPrint } from "./components/DokumenPrint";
 import { ManagementUser } from "./components/ManagementUser";
 import { ExcelSyncModal } from "./components/ExcelSyncModal";
+import { FilterIdPelUpload } from "./components/FilterIdPelUpload";
 import { OfflineIndicator } from "./components/OfflineIndicator";
 
 export default function App() {
@@ -231,6 +232,18 @@ export default function App() {
     }
   };
 
+  const handleBatchCompleteByIdPel = async (
+    updatedMeters: MeterRecord[],
+    newlyCompletedMeters: MeterRecord[]
+  ) => {
+    saveStoredMeters(updatedMeters);
+    setMeters(updatedMeters);
+    if (newlyCompletedMeters.length > 0) {
+      await batchSyncMetersToFirestore(newlyCompletedMeters).catch(() => {});
+      pushToCloud(updatedMeters).catch(() => {});
+    }
+  };
+
   const handleSaveMeterRecord = (record: Omit<MeterRecord, "id">) => {
     let savedId = editingMeter?.id;
     if (editingMeter) {
@@ -387,6 +400,14 @@ export default function App() {
                               setEditingMeter(null);
                               setActiveTab("input");
                             }}
+                          />
+                        )}
+
+                        {currentUser.role !== "petugas" && activeTab === "filter-idpel" && (
+                          <FilterIdPelUpload
+                            meters={meters}
+                            onApplyCompletedMeters={handleBatchCompleteByIdPel}
+                            onGoToMap={() => setActiveTab("peta")}
                           />
                         )}
 
