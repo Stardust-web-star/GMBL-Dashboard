@@ -159,7 +159,7 @@ export const DataMeterTua: React.FC<Props> = ({
           <div className="flex items-center gap-2 mb-1 flex-wrap">
             <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center space-x-2">
               <TableIcon className="h-5 w-5 text-sky-600 dark:text-sky-400" />
-              <span>Data Rekapan Meter Tua (GM Mobile)</span>
+              <span>Data Rekapan Meter Tua (SIGAP METER)</span>
             </h2>
             <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-500/30 text-[11px] font-semibold">
               <FileSpreadsheet className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
@@ -264,7 +264,7 @@ export const DataMeterTua: React.FC<Props> = ({
               style={{ width: `${percentage}%` }}
             />
           </div>
-          <p className="text-[10px] text-slate-400 dark:text-slate-500 mt-2">Target GM Mobile</p>
+          <p className="text-[10px] text-slate-400 dark:text-slate-500 mt-2">Target SIGAP METER</p>
         </div>
       </div>
 

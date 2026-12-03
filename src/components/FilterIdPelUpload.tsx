@@ -300,7 +300,7 @@ export const FilterIdPelUpload: React.FC<Props> = ({
               3. ID Pel Tidak Sama
             </p>
             <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">
-              Jika ID Pel tidak ditemukan pada Master Data GM Mobile, data diabaikan dan tidak terjadi perubahan apa pun.
+              Jika ID Pel tidak ditemukan pada Master Data SIGAP METER, data diabaikan dan tidak terjadi perubahan apa pun.
             </p>
           </div>
         </div>

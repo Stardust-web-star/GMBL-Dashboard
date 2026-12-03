@@ -196,7 +196,7 @@ export const InputDataGantiMeter: React.FC<Props> = ({
           <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center space-x-2">
             <PlusCircle className="h-6 w-6 text-sky-600 dark:text-sky-400" />
             <span>
-              {editingMeter ? "Edit Data Ganti Meter" : "Input Data Ganti Meter (GM Mobile)"}
+              {editingMeter ? "Edit Data Ganti Meter" : "Input Data Ganti Meter (SIGAP METER)"}
             </span>
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400">

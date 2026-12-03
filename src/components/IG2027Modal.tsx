@@ -150,7 +150,7 @@ export const IG2027Modal: React.FC<IG2027ModalProps> = ({
                 </span>
               </div>
               <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
-                Otomatis terhubung dengan data real-time GM Mobile ({stats.totalMeters.toLocaleString("id-ID")} unit meter, RP {formatRp(stats.rpRupiah)}/bln)
+                Otomatis terhubung dengan data real-time SIGAP METER ({stats.totalMeters.toLocaleString("id-ID")} unit meter, RP {formatRp(stats.rpRupiah)}/bln)
               </p>
             </div>
           </div>
@@ -456,9 +456,9 @@ export const IG2027Modal: React.FC<IG2027ModalProps> = ({
                     <div className="md:col-span-4 rounded-2xl bg-white text-slate-900 p-4 shadow-xl border border-sky-300 space-y-3">
                       <div className="flex justify-center">
                         <img
-                          src="/assets/aistudio/GM_Mobile_Map_Meter_Logo_8a20f7a7.png"
-                          alt="GM Mobile"
-                          className="h-28 w-28 object-contain"
+                          src="/assets/aistudio/SIGAP_METER_PLN_Mascot_Logo_8538166a.png"
+                          alt="SIGAP METER"
+                          className="h-24 w-36 object-contain"
                         />
                       </div>
                       <div className="border-t border-slate-200 pt-2.5 text-[11px] space-y-1">
@@ -523,7 +523,7 @@ export const IG2027Modal: React.FC<IG2027ModalProps> = ({
                   <div className="rounded-xl bg-sky-50 border border-sky-300 px-3.5 py-2 text-[10.5px] mb-3">
                     <span className="font-extrabold text-sky-700 block">EKOSISTEM SOLUSI & SOP BARU:</span>
                     <span className="font-bold text-slate-800">
-                      Master Excel AP2T ➔ Upload Smart Merge GM Mobile ➔ Navigasi GPS & Tagging Petugas (Hijau/Merah) ➔ Cloud Firestore Sync ➔ Analitik RP + Cetak PK/BA + New AP2T
+                      Master Excel AP2T ➔ Upload Smart Merge SIGAP METER ➔ Navigasi GPS & Tagging Petugas (Hijau/Merah) ➔ Cloud Firestore Sync ➔ Analitik RP + Cetak PK/BA + New AP2T
                     </span>
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-[10.5px]">
@@ -588,7 +588,7 @@ export const IG2027Modal: React.FC<IG2027ModalProps> = ({
                         <tr>
                           <td className="p-2 font-bold border border-slate-200">Pencarian Persil</td>
                           <td className="p-2 border border-slate-200">±25–40 mnt/persil (alamat manual)</td>
-                          <td className="p-2 border border-slate-200">&lt;10 mnt/persil via GPS Peta GM Mobile</td>
+                          <td className="p-2 border border-slate-200">&lt;10 mnt/persil via GPS Peta SIGAP METER</td>
                           <td className="p-2 font-bold text-sky-700 border border-slate-200">Efisiensi waktu tempuh &gt;50%</td>
                         </tr>
                         <tr className="bg-slate-50">
@@ -630,7 +630,7 @@ export const IG2027Modal: React.FC<IG2027ModalProps> = ({
                         POTENSI KOMERSIALISASI (JIKA RELEVAN)
                       </div>
                       <div className="p-3.5 space-y-2 text-slate-700 leading-relaxed">
-                        <p>• <strong>Produk / Layanan:</strong> Platform SaaS <em>Field Workforce & Meter Asset Tracking</em> (&quot;GM Mobile Enterprise&quot;).</p>
+                        <p>• <strong>Produk / Layanan:</strong> Platform SaaS <em>Field Workforce & Meter Asset Tracking</em> (&quot;SIGAP METER Enterprise&quot;).</p>
                         <p>• <strong>Target Pengguna:</strong> PT PLN Nusa Daya & PLN Icon Plus (regu HAR/P2TL) serta vendor KSO penggantian meter atau utilitas lain (PDAM / PGN).</p>
                         <p>• <strong>Skema Sederhana:</strong> Lisensi internal korporat PLN Group atau paket <em>Managed Service</em> monitoring SLA mitra pelaksana lapangan.</p>
                       </div>
@@ -671,7 +671,7 @@ export const IG2027Modal: React.FC<IG2027ModalProps> = ({
                     <div>
                       <p className="font-extrabold text-emerald-800">KESIAPAN IMPLEMENTASI TEKNIS & KOLABORASI TIM</p>
                       <p className="text-slate-700 mt-0.5">
-                        Tim memiliki pengembang teknis internal (<strong>{config.timInovasi[0]?.nama}</strong>) yang menguasai penuh arsitektur aplikasi GM Mobile (React/TypeScript, Peta Geospasial, Firebase Cloud Sync, & AI Analytics) serta telah diuji langsung bersama {stats.officerCount} petugas lapangan ULP Baguala.
+                        Tim memiliki pengembang teknis internal (<strong>{config.timInovasi[0]?.nama}</strong>) yang menguasai penuh arsitektur aplikasi SIGAP METER (React/TypeScript, Peta Geospasial, Firebase Cloud Sync, & AI Analytics) serta telah diuji langsung bersama {stats.officerCount} petugas lapangan ULP Baguala.
                       </p>
                     </div>
                   </div>

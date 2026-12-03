@@ -107,7 +107,7 @@ export function getDefaultIG2027Config(): IG2027Config {
   });
 
   return {
-    judul: "GM MOBILE (Ganti Meter Mobile): Digitalisasi & Geotagging Penggantian kWh Meter Terpadu",
+    judul: "SIGAP METER (Sistem Informasi Geospasial dan Aksi Pemeliharaan Meter): Digitalisasi & Geotagging Penggantian kWh Meter Terpadu",
     deskripsiSingkat:
       "Aplikasi web-mobile real-time berbasis peta geospasial, pelacakan kendala & petugas, analitik Revenue Protection, dan otomasi PK/BA untuk mempercepat penggantian meter tua serta menekan susut energi.",
     bidang: "Distribusi & Pelayanan Pelanggan (Transaksi Energi / Pengendalian Susut)",
@@ -358,7 +358,7 @@ export async function exportIG2027ToPptx(
 ): Promise<void> {
   const pptx = new PptxGenJS();
   pptx.layout = "LAYOUT_WIDE"; // 13.333 x 7.5 inches (16:9)
-  pptx.author = config.timInovasi[0]?.nama || "Tim Inovasi GM Mobile";
+  pptx.author = config.timInovasi[0]?.nama || "Tim Inovasi SIGAP METER";
   pptx.company = "PT PLN (Persero)";
   pptx.subject = "INNOVATION GATEWAY 2027 - Konsep Inovasi Kategori Incremental";
   pptx.title = config.judul;
@@ -371,7 +371,7 @@ export async function exportIG2027ToPptx(
   const plnBlue = createPlnLogoDataUrl(false);
   const plnMobile = createPlnMobileIconDataUrl();
   const gmMobileLogo = await loadImageAsDataUrl(
-    "/assets/aistudio/GM_Mobile_Map_Meter_Logo_8a20f7a7.png"
+    "/assets/aistudio/SIGAP_METER_PLN_Mascot_Logo_8538166a.png"
   );
 
   // Helper to decorate Slides 2..6 consistently with the IG 2027 template
@@ -528,10 +528,10 @@ export async function exportIG2027ToPptx(
     if (gmMobileLogo) {
       slide.addImage({
         data: gmMobileLogo,
-        x: 9.85,
-        y: 1.72,
-        w: 2.4,
-        h: 2.4,
+        x: 9.6,
+        y: 1.9,
+        w: 2.9,
+        h: 1.93,
       });
     }
 
@@ -790,7 +790,7 @@ export async function exportIG2027ToPptx(
       fontFace: "Arial",
     });
     slide.addText(
-      "Master Data Excel AP2T  ➔  Upload Smart Merge ke GM Mobile  ➔  Petugas Navigasi GPS & Eksekusi (Hijau / Merah)  ➔  Cloud Firestore Real-Time  ➔  Analitik RP + Cetak BA/PK + Update New AP2T",
+      "Master Data Excel AP2T  ➔  Upload Smart Merge ke SIGAP METER  ➔  Petugas Navigasi GPS & Eksekusi (Hijau / Merah)  ➔  Cloud Firestore Real-Time  ➔  Analitik RP + Cetak BA/PK + Update New AP2T",
       {
         x: 0.85,
         y: 4.26,
@@ -984,7 +984,7 @@ export async function exportIG2027ToPptx(
       [
         { text: "Waktu Pencarian Lokasi Persil", options: { bold: true, fill: { color: "FFFFFF" } } },
         { text: "±25–40 menit/persil (manual alamat PNJ tanpa peta)", options: { fill: { color: "FFFFFF" } } },
-        { text: "<10 menit/persil via navigasi GPS Peta GM Mobile", options: { fill: { color: "FFFFFF" } } },
+        { text: "<10 menit/persil via navigasi GPS Peta SIGAP METER", options: { fill: { color: "FFFFFF" } } },
         { text: "Efisiensi waktu tempuh lapangan >50%, produktivitas tim naik signifikan", options: { bold: true, color: "0369A1", fill: { color: "FFFFFF" } } },
       ],
       [
@@ -1015,7 +1015,7 @@ export async function exportIG2027ToPptx(
     });
 
     slide.addText(
-      "*Asumsi Transparan: Perhitungan pemulihan energi menggunakan baseline rata-rata 185 kWh/pelanggan/bulan dan tarif BDL rata-rata Rp 1.444,70/kWh sesuai data modul Revenue Protection pada dashboard GM Mobile.",
+      "*Asumsi Transparan: Perhitungan pemulihan energi menggunakan baseline rata-rata 185 kWh/pelanggan/bulan dan tarif BDL rata-rata Rp 1.444,70/kWh sesuai data modul Revenue Protection pada dashboard SIGAP METER.",
       {
         x: 0.65,
         y: 6.26,
@@ -1109,7 +1109,7 @@ export async function exportIG2027ToPptx(
     });
 
     slide.addText(
-      "• Potensi Produk / Layanan: Dapat dikemas sebagai platform SaaS Field Workforce & Meter Asset Tracking (\"GM Mobile Enterprise\") bagi anak perusahaan PLN dan mitra pelaksana.\n\n• Target Pengguna Anak Perusahaan & Eksternal:\n  1. PT PLN Nusa Daya & PT PLN Icon Plus untuk pengelolaan tim lapangan pemeliharaan meter (HAR/P2TL).\n  2. Vendor/Mitra KSO jasa penggantian kWh meter masal maupun utilitas lain (PDAM / PGN) yang membutuhkan geotagging persil & pelaporan progres.\n\n• Skema Implementasi Sederhana:\n  - Lisensi Internal Korporat (PLN Group Standard Tool).\n  - Skema Kemitraan / Managed Service per-unit area kerja untuk monitoring SLA vendor mitra.",
+      "• Potensi Produk / Layanan: Dapat dikemas sebagai platform SaaS Field Workforce & Meter Asset Tracking (\"SIGAP METER Enterprise\") bagi anak perusahaan PLN dan mitra pelaksana.\n\n• Target Pengguna Anak Perusahaan & Eksternal:\n  1. PT PLN Nusa Daya & PT PLN Icon Plus untuk pengelolaan tim lapangan pemeliharaan meter (HAR/P2TL).\n  2. Vendor/Mitra KSO jasa penggantian kWh meter masal maupun utilitas lain (PDAM / PGN) yang membutuhkan geotagging persil & pelaporan progres.\n\n• Skema Implementasi Sederhana:\n  - Lisensi Internal Korporat (PLN Group Standard Tool).\n  - Skema Kemitraan / Managed Service per-unit area kerja untuk monitoring SLA vendor mitra.",
       {
         x: 6.9,
         y: 2.12,
@@ -1130,7 +1130,7 @@ export async function exportIG2027ToPptx(
   {
     const slide = setupContentSlide("5. Tim Inovasi");
 
-    slide.addText("Struktur Tim Pengembang & Pelaksana Inovasi GM Mobile:", {
+    slide.addText("Struktur Tim Pengembang & Pelaksana Inovasi SIGAP METER:", {
       x: 0.65,
       y: 1.48,
       w: 11.8,
@@ -1193,7 +1193,7 @@ export async function exportIG2027ToPptx(
       fontFace: "Arial",
     });
     slide.addText(
-      `Tim memiliki pengembang teknis internal (${config.timInovasi[0]?.nama || "Fiki Ilham"}) yang menguasai penuh arsitektur aplikasi GM Mobile (React/TypeScript, Peta Geospasial Leaflet, Firebase Cloud Sync, & AI Analytics) serta telah diuji langsung bersama ${stats.officerCount} petugas lapangan ULP Baguala.`,
+      `Tim memiliki pengembang teknis internal (${config.timInovasi[0]?.nama || "Fiki Ilham"}) yang menguasai penuh arsitektur aplikasi SIGAP METER (React/TypeScript, Peta Geospasial Leaflet, Firebase Cloud Sync, & AI Analytics) serta telah diuji langsung bersama ${stats.officerCount} petugas lapangan ULP Baguala.`,
       {
         x: 0.85,
         y: 5.8,
@@ -1207,7 +1207,7 @@ export async function exportIG2027ToPptx(
     );
   }
 
-  await pptx.writeFile({ fileName: "Konsep_Inovasi_IG2027_GM_Mobile.pptx" });
+  await pptx.writeFile({ fileName: "Konsep_Inovasi_IG2027_SIGAP_METER.pptx" });
 }
 
 // =========================================================================
@@ -1232,7 +1232,7 @@ export async function exportIG2027ToPdf(
   const plnBlue = createPlnLogoDataUrl(false);
   const plnMobile = createPlnMobileIconDataUrl();
   const gmMobileLogo = await loadImageAsDataUrl(
-    "/assets/aistudio/GM_Mobile_Map_Meter_Logo_8a20f7a7.png"
+    "/assets/aistudio/SIGAP_METER_PLN_Mascot_Logo_8538166a.png"
   );
 
   const drawWrappedText = (
@@ -1316,7 +1316,7 @@ export async function exportIG2027ToPdf(
   doc.setLineWidth(0.02);
   doc.roundedRect(9.3, 1.5, 3.5, 4.9, 0.14, 0.14, "FD");
   if (gmMobileLogo) {
-    doc.addImage(gmMobileLogo, "PNG", 9.85, 1.72, 2.4, 2.4);
+    doc.addImage(gmMobileLogo, "PNG", 9.6, 1.9, 2.9, 1.93);
   }
   doc.setFont("helvetica", "bold");
   doc.setFontSize(10.5);
@@ -1452,7 +1452,7 @@ export async function exportIG2027ToPdf(
   doc.setFontSize(10);
   doc.setTextColor(15, 23, 42);
   drawWrappedText(
-    "Master Data Excel AP2T -> Upload Smart Merge GM Mobile -> Navigasi GPS & Tagging Petugas (Hijau/Merah) -> Cloud Firestore Sync -> Analitik RP + Cetak BA/PK + Update New AP2T",
+    "Master Data Excel AP2T -> Upload Smart Merge SIGAP METER -> Navigasi GPS & Tagging Petugas (Hijau/Merah) -> Cloud Firestore Sync -> Analitik RP + Cetak BA/PK + Update New AP2T",
     0.85,
     4.46,
     11.4,
@@ -1530,7 +1530,7 @@ export async function exportIG2027ToPdf(
   const tableData = [
     ["Indikator", "Baseline (Sebelum)", "Target (Sesudah)", "Estimasi Dampak"],
     ["Akurasi Energi & RP", "Meter gangguan tertunda -> DLPD & susut", "100% meter gangguan terpantau & diganti", `Pemulihan ±185 kWh/unit/bln (${formatRp(stats.rpRupiah)}/bln)`],
-    ["Waktu Pencarian Persil", "±25–40 mnt/persil (alamat PNJ manual)", "<10 mnt/persil via GPS Peta GM Mobile", "Efisiensi waktu tempuh >50% & produktif"],
+    ["Waktu Pencarian Persil", "±25–40 mnt/persil (alamat PNJ manual)", "<10 mnt/persil via GPS Peta SIGAP METER", "Efisiensi waktu tempuh >50% & produktif"],
     ["Rekap & Cetak PK/BA", "Rekap manual mingguan, rawan salah SN", "Real-time cloud sync, cetak PK/BA & WA", "Zero delay rekonsiliasi New AP2T"],
     ["K3L & Pelanggan", "Meter tua rentan error/panas & komplain", "Mitigasi dini meter tua & riwayat kendala", "Menekan risiko kelistrikan & komplain"],
   ];
@@ -1565,7 +1565,7 @@ export async function exportIG2027ToPdf(
   doc.setFontSize(8.8);
   doc.setTextColor(71, 85, 105);
   doc.text(
-    "*Asumsi Transparan: Rerata 185 kWh/pelanggan/bulan dan tarif BDL rata-rata Rp 1.444,70/kWh sesuai modul Revenue Protection GM Mobile.",
+    "*Asumsi Transparan: Rerata 185 kWh/pelanggan/bulan dan tarif BDL rata-rata Rp 1.444,70/kWh sesuai modul Revenue Protection SIGAP METER.",
     0.65,
     6.42
   );
@@ -1617,7 +1617,7 @@ export async function exportIG2027ToPdf(
   doc.setFont("helvetica", "bold");
   doc.setFontSize(12);
   doc.setTextColor(15, 23, 42);
-  doc.text("Struktur Tim Pengembang & Pelaksana Inovasi GM Mobile:", 0.65, 1.72);
+  doc.text("Struktur Tim Pengembang & Pelaksana Inovasi SIGAP METER:", 0.65, 1.72);
 
   const teamCols = [0.6, 2.3, 2.7, 2.6, 3.6];
   const teamTable = [
@@ -1658,12 +1658,12 @@ export async function exportIG2027ToPdf(
   doc.setFontSize(10);
   doc.setTextColor(30, 41, 59);
   drawWrappedText(
-    `Tim memiliki pengembang teknis internal (${config.timInovasi[0]?.nama || "Fiki Ilham"}) yang menguasai penuh arsitektur aplikasi GM Mobile (React/TypeScript, Peta Geospasial Leaflet, Firebase Cloud Sync, & AI Analytics) serta telah diuji langsung bersama ${stats.officerCount} petugas lapangan ULP Baguala.`,
+    `Tim memiliki pengembang teknis internal (${config.timInovasi[0]?.nama || "Fiki Ilham"}) yang menguasai penuh arsitektur aplikasi SIGAP METER (React/TypeScript, Peta Geospasial Leaflet, Firebase Cloud Sync, & AI Analytics) serta telah diuji langsung bersama ${stats.officerCount} petugas lapangan ULP Baguala.`,
     0.85,
     5.98,
     11.4,
     0.22
   );
 
-  doc.save("Konsep_Inovasi_IG2027_GM_Mobile.pdf");
+  doc.save("Konsep_Inovasi_IG2027_SIGAP_METER.pdf");
 }

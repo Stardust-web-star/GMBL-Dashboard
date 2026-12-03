@@ -53,7 +53,7 @@ export const ManagementUser: React.FC<Props> = ({
         <div>
           <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center space-x-2">
             <Users className="h-6 w-6 text-sky-600 dark:text-sky-400" />
-            <span>Management User Admin (GM Mobile)</span>
+            <span>Management User Admin (SIGAP METER)</span>
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400">
             Kelola hak akses & akun administrator dashboard monitoring kWh meter tua Baguala
@@ -181,7 +181,7 @@ export const ManagementUser: React.FC<Props> = ({
               <span>Tambah User Admin Baru</span>
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-              User baru akan mendapatkan akses untuk mengelola data dashboard GM Mobile.
+              User baru akan mendapatkan akses untuk mengelola data dashboard SIGAP METER.
             </p>
 
             <form onSubmit={handleAddSubmit} className="mt-4 space-y-3.5">

@@ -114,8 +114,8 @@ export const LoginScreen: React.FC<LoginProps> = ({ onLoginSuccess, logoutNotice
           <div className="absolute -top-24 -left-24 w-72 h-72 bg-teal-500/20 rounded-full blur-3xl pointer-events-none" />
           <div className="absolute -bottom-24 -right-24 w-72 h-72 bg-cyan-500/20 rounded-full blur-3xl pointer-events-none" />
 
-          {/* Top PLN Branding Box & GM Mobile Logo */}
-          <div className="relative z-10 space-y-3 sm:space-y-6">
+          {/* Top PLN Branding Box & Enlarged SIGAP METER Logo */}
+          <div className="relative z-10 flex flex-col flex-1 justify-between">
             <div className="flex items-center justify-between lg:block">
               <div className="inline-flex items-center gap-3 px-3.5 py-2 sm:px-4 sm:py-2 rounded-full bg-[#072629]/90 backdrop-blur-md border border-teal-500/40 shadow-lg">
                 {/* PLN Official Yellow Emblem */}
@@ -140,35 +140,21 @@ export const LoginScreen: React.FC<LoginProps> = ({ onLoginSuccess, logoutNotice
                   </span>
                 </div>
               </div>
-
-              {/* Compact Logo for Mobile Header */}
-              <div className="lg:hidden">
-                <GMBLLogo className="h-12 w-12 sm:h-14 sm:w-14 rounded-xl p-0.5" showGlow={false} />
-              </div>
             </div>
 
-            {/* GM Mobile Logo (Full view on desktop) */}
-            <div className="hidden lg:block pt-1">
-              <GMBLLogo className="h-28 w-28 rounded-2xl p-1.5" showGlow={true} />
+            {/* Large SIGAP METER Logo Showcase (Mobile & Desktop) */}
+            <div className="flex-1 flex items-center justify-center py-3 sm:py-5 lg:py-4">
+              <GMBLLogo
+                className="w-full max-w-[230px] sm:max-w-[280px] lg:max-w-[350px] aspect-[3/2]"
+                showGlow={true}
+              />
             </div>
 
-            {/* Middle Content Branding */}
-            <div className="space-y-1.5 sm:space-y-3">
-              <div className="space-y-0.5 sm:space-y-1">
-                <h1 className="text-2xl sm:text-4xl font-black text-white tracking-tight leading-none drop-shadow-sm">
-                  GM <span className="text-amber-400">Mobile</span>
-                </h1>
-                <p className="text-[10px] sm:text-xs font-bold text-teal-300 tracking-wider uppercase">
-                  GANTI METER MOBILE
-                </p>
-              </div>
+            {/* Left Panel Footer decoration (Desktop) */}
+            <div className="hidden lg:flex relative z-10 pt-4 mt-2 border-t border-teal-500/20 items-center justify-between text-xs leading-5">
+              <span className="font-semibold text-teal-300/80">PLN ULP Baguala</span>
+              <span className="font-mono font-semibold text-teal-300/80">2026 Edition</span>
             </div>
-          </div>
-
-          {/* Left Panel Footer decoration (Desktop) */}
-          <div className="hidden lg:flex relative z-10 pt-4 mt-6 border-t border-teal-500/20 items-center justify-between text-xs leading-5">
-            <span className="font-semibold text-teal-300/80">PLN ULP Baguala</span>
-            <span className="font-mono font-semibold text-teal-300/80">2026 Edition</span>
           </div>
         </div>
 
@@ -180,7 +166,7 @@ export const LoginScreen: React.FC<LoginProps> = ({ onLoginSuccess, logoutNotice
             <div className="flex items-start justify-between gap-3 pb-3.5 sm:pb-6 border-b border-slate-100 dark:border-slate-800">
               <div>
                 <h2 className="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-                  Login Sistem GM Mobile
+                  Login Sistem SIGAP METER
                 </h2>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 sm:mt-1 font-medium">
                   Silakan masukkan akun terdaftar Anda
@@ -268,7 +254,7 @@ export const LoginScreen: React.FC<LoginProps> = ({ onLoginSuccess, logoutNotice
                 className="w-full bg-gradient-to-r from-cyan-600 via-blue-600 to-indigo-600 text-white font-extrabold py-3 sm:py-3.5 rounded-xl shadow-lg shadow-blue-500/25 hover:from-cyan-500 hover:to-indigo-500 transition-all flex items-center justify-center gap-2 text-xs sm:text-sm active:scale-[0.99] cursor-pointer"
               >
                 <KeyRound className="h-4 w-4" />
-                <span>{loading ? "Memverifikasi..." : "Masuk ke Dashboard GM Mobile"}</span>
+                <span>{loading ? "Memverifikasi..." : "Masuk ke Dashboard SIGAP METER"}</span>
               </button>
             </form>
           </div>

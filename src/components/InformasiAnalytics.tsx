@@ -183,7 +183,7 @@ export const InformasiAnalytics: React.FC<Props> = ({ meters }) => {
       ? [...officers].sort((a, b) => (a.Selesai || a.selesai || 0) - (b.Selesai || b.selesai || 0))[0]
       : { name: "Petugas Lapangan", Selesai: 0 };
 
-    return `## LAPORAN ANALISIS OPERASIONAL GM Mobile (GANTI METER MOBILE)
+    return `## LAPORAN ANALISIS OPERASIONAL SIGAP METER (Sistem Informasi Geospasial dan Aksi Pemeliharaan Meter)
 **Unit Layanan Pelanggan (ULP) Baguala - Transaksi Energi**
 
 ### 1. 📊 Evaluasi Pencapaian & Progres Lapangan
@@ -204,8 +204,8 @@ export const InformasiAnalytics: React.FC<Props> = ({ meters }) => {
 ### 4. 💡 Rekomendasi Strategis & Action Plan JTC Transaksi Energi
 1. **Penerapan Sistem Klasterisasi Harian:** Fokuskan seluruh regu pada satu zona per hari (misal: Sektor Passo-Lateri diselesaikan tuntas sebelum berpindah) guna meminimalkan *travelling time*.
 2. **Prioritas Meter Macet & Error:** Dahulukan penggantian meter kategori *Meter Gangguan/Error* untuk mencegah kerugian kWh tak tertagih.
-3. **Validasi Real-Time Stand Bongkar:** Wajibkan input stand bongkar dan dokumentasi foto di aplikasi GM Mobile tepat saat meter lama diturunkan untuk mencegah sengketa rekening.
-4. **Monitoring Berkala Dashboard GM Mobile:** Manfaatkan peta interaktif dan modul cetak berita acara otomatis untuk mempercepat rekonsiliasi administrasi harian.`;
+3. **Validasi Real-Time Stand Bongkar:** Wajibkan input stand bongkar dan dokumentasi foto di aplikasi SIGAP METER tepat saat meter lama diturunkan untuk mencegah sengketa rekening.
+4. **Monitoring Berkala Dashboard SIGAP METER:** Manfaatkan peta interaktif dan modul cetak berita acara otomatis untuk mempercepat rekonsiliasi administrasi harian.`;
   };
 
   // Call AI Endpoint
@@ -269,7 +269,7 @@ export const InformasiAnalytics: React.FC<Props> = ({ meters }) => {
         <div>
           <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center space-x-2">
             <BarChart3 className="h-6 w-6 text-sky-600 dark:text-sky-400" />
-            <span>Informasi & Analisis Strategis GM Mobile</span>
+            <span>Informasi &amp; Analisis Strategis SIGAP METER</span>
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400">
             Analitik komprehensif kinerja penggantian meter tua & Rekomendasi Operasional AI PLN Baguala
@@ -551,7 +551,7 @@ export const InformasiAnalytics: React.FC<Props> = ({ meters }) => {
         <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-xs flex flex-col justify-between h-full">
           <div>
             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Target Penyelesaian GM Mobile
+              Target Penyelesaian SIGAP METER
             </h3>
             <p className="text-xs text-slate-400 dark:text-slate-500 mt-0.5">Rasio Penggantian Meter Tua Baguala</p>
           </div>

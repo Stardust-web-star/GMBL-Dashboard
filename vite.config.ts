@@ -14,9 +14,9 @@ export default defineConfig(() => {
         includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'icon.svg'],
         manifest: {
           id: '/',
-          name: 'GM Mobile - Ganti Meter Mobile',
-          short_name: 'GM Mobile',
-          description: 'Sistem Terpadu Monitoring & Rekap kWh Meter Tua ULP Baguala PLN JTC Transaksi Energi',
+          name: 'SIGAP METER - Sistem Informasi Geospasial dan Aksi Pemeliharaan Meter',
+          short_name: 'SIGAP METER',
+          description: 'Sistem Informasi Geospasial dan Aksi Pemeliharaan Meter ULP Baguala PLN JTC Transaksi Energi',
           theme_color: '#0f172a',
           background_color: '#0f172a',
           display: 'standalone',
