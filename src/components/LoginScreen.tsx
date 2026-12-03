@@ -118,17 +118,14 @@ export const LoginScreen: React.FC<LoginProps> = ({ onLoginSuccess, logoutNotice
           <div className="relative z-10 flex flex-col flex-1 justify-between">
             <div className="flex items-center justify-between lg:block">
               <div className="inline-flex items-center gap-3 px-3.5 py-2 sm:px-4 sm:py-2 rounded-full bg-[#072629]/90 backdrop-blur-md border border-teal-500/40 shadow-lg">
-                {/* PLN Official Yellow Emblem */}
-                <div className="relative flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl bg-[#FFE81A] overflow-hidden p-1 shadow-xs">
-                  <svg viewBox="0 0 100 100" className="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M 16 33 Q 33 25 50 33 T 84 33" stroke="#1D9BF0" strokeWidth="7.5" fill="none" strokeLinecap="round" />
-                    <path d="M 16 50 Q 33 42 50 50 T 84 50" stroke="#1D9BF0" strokeWidth="7.5" fill="none" strokeLinecap="round" />
-                    <path d="M 16 67 Q 33 59 50 67 T 84 67" stroke="#1D9BF0" strokeWidth="7.5" fill="none" strokeLinecap="round" />
-                    <path
-                      d="M 57 10 L 34 52 L 50 52 L 40 90 L 68 44 L 52 44 Z"
-                      fill="#E11D1D"
-                    />
-                  </svg>
+                {/* PLN Official Emblem */}
+                <div className="relative flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-[#FFF200] overflow-hidden shadow-xs">
+                  <img
+                    src="/assets/aistudio/22_2646c90e.png"
+                    alt="Logo Resmi PLN"
+                    className="w-full h-full object-contain scale-[1.23] select-none"
+                    draggable={false}
+                  />
                 </div>
 
                 <div className="flex flex-col pr-1">
