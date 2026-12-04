@@ -117,7 +117,10 @@ export function getStoredUsers(): UserAccount[] {
           password: "pw123!",
         };
       }
-      return u;
+      return {
+        ...u,
+        name: u.name.replace(/\s*\(Admin GMBL\)\s*/gi, "").trim(),
+      };
     });
 
     if (!hasBella) {
@@ -196,7 +199,12 @@ export function getCurrentSessionUser(): UserAccount | null {
     localStorage.removeItem(AUTH_STORAGE_KEY);
     const data = sessionStorage.getItem(AUTH_STORAGE_KEY);
     if (data) {
-      return JSON.parse(data);
+      const parsedUser: UserAccount = JSON.parse(data);
+      if (parsedUser?.name && /\(Admin GMBL\)/i.test(parsedUser.name)) {
+        parsedUser.name = parsedUser.name.replace(/\s*\(Admin GMBL\)\s*/gi, "").trim();
+        sessionStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(parsedUser));
+      }
+      return parsedUser;
     }
   } catch (err) {
     console.error("Auth session read error:", err);

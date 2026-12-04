@@ -4,7 +4,7 @@ export const INITIAL_USERS: UserAccount[] = [
   {
     id: "usr-admin-01",
     email: "fikiilham56@gmail.com",
-    name: "Fiki Ilham (Admin GMBL)",
+    name: "Fiki Ilham",
     role: "super_admin",
     status: "active",
     createdAt: "2026-01-10",

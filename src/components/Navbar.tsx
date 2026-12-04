@@ -117,7 +117,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       {/* Mobile Slide-Over Drawer Navigation (z-[3000] to sit above all map layers and modals) */}
       <AnimatePresence>
         {mobileMenuOpen && (
-          <div className="fixed inset-0 z-[3000] lg:hidden flex">
+          <div className="fixed inset-0 z-[3000] lg:hidden flex print:hidden">
             {/* Dark Backdrop */}
             <motion.div
               initial={{ opacity: 0 }}
@@ -146,9 +146,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                       <span>SIGAP</span>
                       <Zap className="h-3.5 w-3.5 text-amber-500 dark:text-amber-400 fill-amber-500 dark:fill-amber-400 inline shrink-0" />
                       <span className="text-sky-700 dark:text-sky-400">METER</span>
-                    </span>
-                    <span className="text-[9px] text-slate-500 dark:text-slate-400 mt-1 uppercase tracking-wide font-semibold leading-tight line-clamp-2">
-                      Sistem Informasi Geospasial dan Aksi Pemeliharaan Meter
                     </span>
                   </div>
                 </div>
@@ -240,7 +237,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     </div>
                     <div className="flex flex-col overflow-hidden">
                       <span className="text-slate-900 dark:text-white text-xs font-bold truncate flex items-center gap-1">
-                        {currentUser.name}
+                        {currentUser.name.replace(/\s*\(Admin GMBL\)\s*/gi, "").trim()}
                         {currentUser.role === "super_admin" && (
                           <ShieldCheck className="h-3.5 w-3.5 text-purple-600 dark:text-purple-400 shrink-0 inline" />
                         )}
@@ -272,7 +269,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       </AnimatePresence>
 
       {/* Desktop Collapsible Floating Sidebar Container (Hidden on mobile) */}
-      <aside className="hidden lg:flex relative z-30 shrink-0 p-4 pr-0">
+      <aside className="hidden lg:flex relative z-30 shrink-0 p-4 pr-0 print:hidden">
         <motion.div
           animate={{
             width: isCollapsed ? "80px" : "268px",
@@ -299,9 +296,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                     <span>SIGAP</span>
                     <Zap className="h-3.5 w-3.5 text-amber-500 dark:text-amber-400 fill-amber-500 dark:fill-amber-400 inline shrink-0" />
                     <span className="text-sky-700 dark:text-sky-400">METER</span>
-                  </span>
-                  <span className="text-[9px] text-slate-500 dark:text-slate-400 mt-1 uppercase tracking-wide font-semibold leading-tight line-clamp-2">
-                    Sistem Informasi Geospasial dan Aksi Pemeliharaan Meter
                   </span>
                 </motion.div>
               )}
@@ -384,10 +378,8 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Bottom Floating Card & User Profile */}
           <div className="p-3 border-t border-slate-200 dark:border-slate-800/80 space-y-2 shrink-0">
             {/* PWA Install Button */}
-            {!isCollapsed ? (
+            {!isCollapsed && (
               <PWAInstallButton variant="button" className="w-full" />
-            ) : (
-              <PWAInstallButton variant="compact" className="w-full justify-center px-1" />
             )}
 
             {/* Theme Toggle inside Desktop Sidebar */}
@@ -435,7 +427,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 {!isCollapsed && (
                   <div className="flex flex-col overflow-hidden">
                     <span className="text-slate-900 dark:text-white text-xs font-bold truncate flex items-center gap-1">
-                      {currentUser.name}
+                      {currentUser.name.replace(/\s*\(Admin GMBL\)\s*/gi, "").trim()}
                       {currentUser.role === "super_admin" && (
                         <ShieldCheck className="h-3.5 w-3.5 text-purple-600 dark:text-purple-400 shrink-0 inline" />
                       )}
@@ -464,7 +456,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       </aside>
       {/* Mobile Bottom Navigation Dock (Visible on handphones < lg when multiple tabs exist and not on full-screen peta view) */}
       {menuItems.length > 1 && activeTab !== "peta" && (
-        <div className="fixed bottom-3 inset-x-3 z-40 lg:hidden flex items-center justify-around bg-white/95 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800/90 backdrop-blur-xl rounded-2xl p-2 shadow-xl dark:shadow-2xl dark:shadow-slate-950/80">
+        <div className="fixed bottom-3 inset-x-3 z-40 lg:hidden flex items-center justify-around bg-white/95 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800/90 backdrop-blur-xl rounded-2xl p-2 shadow-xl dark:shadow-2xl dark:shadow-slate-950/80 print:hidden">
           {menuItems.map((item) => {
             const Icon = item.icon;
             const isActive = activeTab === item.id;
@@ -531,7 +523,7 @@ export const TopHeader: React.FC<{
   });
 
   return (
-    <header className="h-16 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800/80 flex items-center justify-between px-4 sm:px-8 shrink-0 z-30 shadow-xs">
+    <header className="h-16 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800/80 flex items-center justify-between px-4 sm:px-8 shrink-0 z-30 shadow-xs print:hidden">
       <div className="flex items-center gap-3 min-w-0">
         <button
           type="button"
@@ -572,8 +564,6 @@ export const TopHeader: React.FC<{
       </div>
 
       <div className="flex items-center gap-2 sm:gap-3 text-xs font-medium shrink-0">
-        <PWAInstallButton variant="compact" />
-
         {/* Firestore Real-Time Sync Indicator */}
         <button
           onClick={onManualSync}

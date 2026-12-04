@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   FileText,
   Printer,
@@ -8,9 +8,10 @@ import {
   Zap,
   Building,
   ShieldCheck,
-  QrCode,
   UserCheck,
   Presentation,
+  Pencil,
+  RotateCcw,
 } from "lucide-react";
 import { MeterRecord } from "../types";
 import { IG2027Modal } from "./IG2027Modal";
@@ -21,6 +22,11 @@ interface Props {
   onSelectMeter: (meter: MeterRecord | null) => void;
 }
 
+const STORAGE_KEY_MANAGER_NAME = "sigap_meter_doc_manager_name";
+const STORAGE_KEY_MANAGER_NIP = "sigap_meter_doc_manager_nip";
+const DEFAULT_MANAGER_NAME = "MANAGER ULP BAGUALA";
+const DEFAULT_MANAGER_NIP = "921839210-PLN";
+
 export const DokumenPrint: React.FC<Props> = ({
   meters,
   selectedMeter,
@@ -29,6 +35,43 @@ export const DokumenPrint: React.FC<Props> = ({
   const [docType, setDocType] = useState<"pk" | "ba" | "st">("pk");
   const [searchTerm, setSearchTerm] = useState("");
   const [isIgModalOpen, setIsIgModalOpen] = useState(false);
+  const [isEditingSignature, setIsEditingSignature] = useState(false);
+  const [managerName, setManagerName] = useState<string>(() => {
+    try {
+      return localStorage.getItem(STORAGE_KEY_MANAGER_NAME) || DEFAULT_MANAGER_NAME;
+    } catch {
+      return DEFAULT_MANAGER_NAME;
+    }
+  });
+  const [managerNip, setManagerNip] = useState<string>(() => {
+    try {
+      return localStorage.getItem(STORAGE_KEY_MANAGER_NIP) || DEFAULT_MANAGER_NIP;
+    } catch {
+      return DEFAULT_MANAGER_NIP;
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY_MANAGER_NAME, managerName);
+    } catch {
+      // ignore storage errors
+    }
+  }, [managerName]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY_MANAGER_NIP, managerNip);
+    } catch {
+      // ignore storage errors
+    }
+  }, [managerNip]);
+
+  const formattedNip = (() => {
+    const cleaned = managerNip.trim();
+    if (!cleaned) return "";
+    return /^nip\.?\s*/i.test(cleaned) ? cleaned : `NIP. ${cleaned}`;
+  })();
 
   const filteredMeters = meters.filter(
     (m) =>
@@ -44,7 +87,7 @@ export const DokumenPrint: React.FC<Props> = ({
   };
 
   return (
-    <div className="mx-auto max-w-7xl p-4 sm:p-6 space-y-6 font-['Plus_Jakarta_Sans',sans-serif]">
+    <div className="mx-auto max-w-7xl p-4 sm:p-6 space-y-6 font-['Plus_Jakarta_Sans',sans-serif] print:max-w-none print:p-0 print:m-0 print:space-y-0">
       {/* Header & Controls (Hidden when printing) */}
       <div className="print:hidden flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-slate-200 dark:border-slate-800 pb-4">
         <div>
@@ -160,39 +203,87 @@ export const DokumenPrint: React.FC<Props> = ({
           <p className="text-xs text-slate-500 dark:text-slate-400">
             Pratinjau dokumen resmi yang akan dicetak di bawah ini. Tekan tombol &quot;Cetak Dokumen Resmi&quot; untuk mengunduh versi PDF/Print.
           </p>
+
+          {/* Editable Manager Name & NIP */}
+          <div className="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2.5">
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Penandatangan Manager ULP Baguala
+              </span>
+              {(managerName !== DEFAULT_MANAGER_NAME || managerNip !== DEFAULT_MANAGER_NIP) && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setManagerName(DEFAULT_MANAGER_NAME);
+                    setManagerNip(DEFAULT_MANAGER_NIP);
+                  }}
+                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-500 hover:text-sky-600 dark:text-slate-400 dark:hover:text-sky-400 transition-colors cursor-pointer"
+                >
+                  <RotateCcw className="h-3 w-3" />
+                  <span>Reset Default</span>
+                </button>
+              )}
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">
+                  Nama Manager
+                </label>
+                <input
+                  type="text"
+                  value={managerName}
+                  onChange={(e) => setManagerName(e.target.value)}
+                  placeholder="Contoh: BUDI SANTOSO"
+                  className="w-full text-xs px-3 py-2 border border-slate-200 dark:border-slate-800 rounded-xl bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 placeholder-slate-400 dark:placeholder-slate-600 focus:outline-none focus:ring-1 focus:ring-sky-500 focus:bg-white dark:focus:bg-slate-950"
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">
+                  NIP Manager
+                </label>
+                <input
+                  type="text"
+                  value={managerNip}
+                  onChange={(e) => setManagerNip(e.target.value)}
+                  placeholder="Contoh: 921839210-PLN"
+                  className="w-full text-xs px-3 py-2 border border-slate-200 dark:border-slate-800 rounded-xl bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 placeholder-slate-400 dark:placeholder-slate-600 focus:outline-none focus:ring-1 focus:ring-sky-500 focus:bg-white dark:focus:bg-slate-950"
+                />
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* Printable Paper Canvas (Styled like official PLN Letterhead) */}
+      {/* Printable Paper Canvas (A4 Portrait 210mm x 297mm) */}
       {activeMeter ? (
-        <div className="mx-auto max-w-4xl bg-white text-slate-900 p-8 sm:p-12 shadow-2xl rounded-xl border border-slate-300 print:border-none print:shadow-none print:p-0">
+        <div className="mx-auto w-full max-w-[210mm] bg-white text-slate-900 p-6 sm:p-[14mm] shadow-2xl rounded-xl border border-slate-300 print:w-full print:max-w-none print:border-none print:shadow-none print:rounded-none print:p-0 print:m-0">
           {/* PLN Official Header */}
-          <div className="border-b-4 border-slate-900 pb-4 mb-6 flex items-center justify-between gap-4">
-            <div className="flex items-center gap-4">
+          <div className="border-b-4 border-slate-900 pb-4 mb-5 flex items-start justify-between gap-3">
+            <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
               {/* Official PLN Logo */}
               <img
                 src="/assets/aistudio/Logo_PLN_67ac91e8.png"
                 alt="Logo PT PLN (Persero)"
-                className="h-[74px] w-auto object-contain shrink-0 select-none"
+                className="h-[68px] sm:h-[74px] w-auto object-contain shrink-0 select-none"
               />
 
-              <div className="leading-snug">
-                <h1 className="text-[15px] sm:text-base font-black tracking-tight text-slate-950 uppercase leading-tight">
-                  PT PLN (PERSERO) UID MALUKU &amp; MALUKU UTARA
+              <div className="leading-snug min-w-0">
+                <h1 className="text-[13.5px] sm:text-[15px] font-black tracking-tight text-slate-950 uppercase leading-tight">
+                  PT PLN (PERSERO) UIW MALUKU &amp; MALUKU UTARA
                 </h1>
-                <h2 className="text-[12.5px] sm:text-[13px] font-bold tracking-tight text-slate-800 uppercase mt-0.5">
+                <h2 className="text-[11.5px] sm:text-[13px] font-bold tracking-tight text-slate-800 uppercase mt-0.5">
                   UP3 AMBON — ULP BAGUALA
                 </h2>
-                <p className="text-[11px] text-slate-500 mt-0.5 leading-snug">
+                <p className="text-[10.5px] sm:text-[11px] text-slate-500 mt-0.5 leading-snug">
                   Jalan Waitatiri Raya, Suli, Kec. Salahutu, Kota Ambon, Maluku
                 </p>
-                <p className="text-[11px] text-slate-500 leading-snug">
+                <p className="text-[10.5px] sm:text-[11px] text-slate-500 leading-snug">
                   pln123@pln.co.id
                 </p>
               </div>
             </div>
 
-            <div className="shrink-0 text-right text-[10px] font-mono text-slate-600">
+            <div className="shrink-0 text-right text-[9.5px] sm:text-[10px] font-mono text-slate-600 leading-relaxed max-w-[210px] break-all sm:break-normal">
               <p>Nomor Agenda: <strong>{activeMeter.noAgenda}</strong></p>
               <p>Tanggal: <strong>{activeMeter.tanggal}</strong></p>
               <p>Status: <strong className="text-cyan-800">{activeMeter.status}</strong></p>
@@ -295,7 +386,7 @@ export const DokumenPrint: React.FC<Props> = ({
           </div>
 
           {/* Signatures & Stamps Footer */}
-          <div className="mt-12 pt-6 border-t border-slate-300 grid grid-cols-3 gap-4 text-center text-xs">
+          <div className="mt-10 pt-6 border-t border-slate-300 grid grid-cols-3 gap-4 text-center text-xs break-inside-avoid">
             <div>
               <p className="font-semibold text-slate-700">Pelanggan,</p>
               <div className="h-16 flex items-center justify-center text-[10px] text-slate-400 italic">
@@ -313,17 +404,63 @@ export const DokumenPrint: React.FC<Props> = ({
             </div>
 
             <div>
-              <p className="font-semibold text-slate-700">Supervisor / Manager ULP Baguala,</p>
-              <div className="h-16 flex items-center justify-center">
-                <div className="border border-slate-400 p-1 rounded bg-slate-50 flex items-center space-x-1">
-                  <QrCode className="h-10 w-10 text-slate-800" />
-                  <span className="text-[8px] text-left font-mono leading-tight text-slate-600">
-                    PLN Verified<br />GMBL-2026<br />Digital Signature
-                  </span>
+              <p className="font-semibold text-slate-700">Manager ULP Baguala,</p>
+              <div className="h-16" />
+
+              {isEditingSignature && (
+                <div className="print:hidden space-y-1.5 max-w-[220px] mx-auto bg-sky-50 border border-sky-300 rounded-lg p-2">
+                  <input
+                    type="text"
+                    value={managerName}
+                    onChange={(e) => setManagerName(e.target.value)}
+                    placeholder="Nama Manager"
+                    autoFocus
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === "Escape") {
+                        setIsEditingSignature(false);
+                      }
+                    }}
+                    className="w-full text-center text-xs font-bold text-slate-900 bg-white border border-sky-300 rounded px-2 py-1 focus:outline-none focus:ring-1 focus:ring-sky-500"
+                  />
+                  <input
+                    type="text"
+                    value={managerNip}
+                    onChange={(e) => setManagerNip(e.target.value)}
+                    placeholder="NIP Manager"
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === "Escape") {
+                        setIsEditingSignature(false);
+                      }
+                    }}
+                    className="w-full text-center text-[10px] text-slate-700 bg-white border border-sky-300 rounded px-2 py-1 focus:outline-none focus:ring-1 focus:ring-sky-500"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setIsEditingSignature(false)}
+                    className="w-full rounded bg-sky-600 py-1 text-[10px] font-bold text-white hover:bg-sky-500 cursor-pointer"
+                  >
+                    Simpan
+                  </button>
                 </div>
+              )}
+
+              <div
+                onClick={() => setIsEditingSignature(true)}
+                title="Klik untuk ubah Nama Manager & NIP"
+                className={
+                  isEditingSignature
+                    ? "hidden print:block"
+                    : "group cursor-pointer rounded-md px-1.5 py-0.5 transition-colors hover:bg-sky-50 print:hover:bg-transparent"
+                }
+              >
+                <p className="font-bold text-slate-900 underline inline-flex items-center justify-center gap-1">
+                  <span>{managerName.trim() || DEFAULT_MANAGER_NAME}</span>
+                  <Pencil className="h-3 w-3 text-sky-600 opacity-50 group-hover:opacity-100 print:hidden shrink-0" />
+                </p>
+                {formattedNip && (
+                  <p className="text-[10px] text-slate-500">{formattedNip}</p>
+                )}
               </div>
-              <p className="font-bold text-slate-900 underline">MANAGER ULP BAGUALA</p>
-              <p className="text-[10px] text-slate-500">NIP. 921839210-PLN</p>
             </div>
           </div>
         </div>

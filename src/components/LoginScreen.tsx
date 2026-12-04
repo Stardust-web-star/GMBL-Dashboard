@@ -71,7 +71,7 @@ export const LoginScreen: React.FC<LoginProps> = ({ onLoginSuccess, logoutNotice
           userToLogin = {
             id: `usr-${Date.now()}`,
             email: trimmedEmail,
-            name: "Fiki Ilham (Admin GMBL)",
+            name: "Fiki Ilham",
             role: "super_admin",
             status: "active",
             createdAt: "2026-09-01",

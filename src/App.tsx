@@ -308,7 +308,7 @@ export default function App() {
   const completedCount = meters.filter((m) => m.status === "SELESAI").length;
 
   return (
-    <div className="relative h-screen w-full bg-slate-100 dark:bg-slate-950 font-['Plus_Jakarta_Sans',sans-serif] text-slate-800 dark:text-slate-200 overflow-hidden">
+    <div className="relative h-screen w-full bg-slate-100 dark:bg-slate-950 font-['Plus_Jakarta_Sans',sans-serif] text-slate-800 dark:text-slate-200 overflow-hidden print:h-auto print:overflow-visible print:bg-white print:text-slate-900">
       <AnimatePresence mode="wait">
         {!currentUser ? (
           <motion.div
@@ -334,7 +334,7 @@ export default function App() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: -15, filter: "blur(6px)" }}
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="flex h-screen w-full bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-200 overflow-hidden"
+            className="flex h-screen w-full bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-200 overflow-hidden print:block print:h-auto print:overflow-visible print:bg-white"
           >
             {/* Left Floating Sidebar Navigation */}
             <Navbar
@@ -350,9 +350,9 @@ export default function App() {
             />
 
             {/* Main Content Workspace Column */}
-            <div className="flex-1 flex flex-col h-full min-w-0 overflow-hidden bg-white dark:bg-slate-900 lg:m-4 lg:rounded-3xl border border-slate-200/90 dark:border-slate-800/80 shadow-2xl overflow-hidden relative">
+            <div className="flex-1 flex flex-col h-full min-w-0 overflow-hidden bg-white dark:bg-slate-900 lg:m-4 lg:rounded-3xl border border-slate-200/90 dark:border-slate-800/80 shadow-2xl overflow-hidden relative print:block print:h-auto print:m-0 print:rounded-none print:border-none print:shadow-none print:overflow-visible print:bg-white">
               {/* Top Header Bar (Hidden on mobile when on map view to give full Google Maps screen) */}
-              <div className={activeTab === "peta" ? "hidden lg:block" : "block"}>
+              <div className={activeTab === "peta" ? "hidden lg:block print:hidden" : "block print:hidden"}>
                 <TopHeader
                   activeTab={activeTab}
                   currentUser={currentUser}
@@ -364,9 +364,9 @@ export default function App() {
               </div>
 
               {/* View Container with Smooth Motion Transitions */}
-              <main className="flex-1 h-full min-h-0 relative overflow-hidden bg-slate-100 dark:bg-slate-900">
+              <main className="flex-1 h-full min-h-0 relative overflow-hidden bg-slate-100 dark:bg-slate-900 print:h-auto print:overflow-visible print:bg-white">
                 {/* Preserved PetaLokasiMap container: kept alive so Leaflet instance, tile caches, and 6,000+ cluster markers are not destroyed on tab change */}
-                <div className={`h-full w-full ${activeTab === "peta" ? "block" : "hidden"}`}>
+                <div className={`h-full w-full ${activeTab === "peta" ? "block print:hidden" : "hidden"}`}>
                   <PetaLokasiMap
                     meters={meters}
                     onUpdateMeterStatus={handleUpdateMeterStatus}
@@ -379,7 +379,7 @@ export default function App() {
 
                 {/* Other views with standard scrolling and motion transitions */}
                 {activeTab !== "peta" && (
-                  <div className="h-full w-full overflow-y-auto pb-20 lg:pb-0 bg-slate-50/80 dark:bg-slate-950">
+                  <div className="h-full w-full overflow-y-auto pb-20 lg:pb-0 bg-slate-50/80 dark:bg-slate-950 print:h-auto print:overflow-visible print:pb-0 print:bg-white">
                     <AnimatePresence mode="wait">
                       <motion.div
                         key={activeTab}
@@ -387,7 +387,7 @@ export default function App() {
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: -10, scale: 0.995 }}
                         transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                        className="min-h-full w-full"
+                        className="min-h-full w-full print:min-h-0"
                       >
                         {currentUser.role !== "petugas" && activeTab === "data" && (
                           <DataMeterTua

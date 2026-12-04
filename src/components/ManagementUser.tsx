@@ -79,9 +79,11 @@ export const ManagementUser: React.FC<Props> = ({
       {/* Primary Admin Info Banner */}
       <div className="rounded-2xl border border-sky-200 dark:border-sky-500/20 bg-sky-50 dark:bg-sky-950/20 p-5 shadow-xs flex items-center justify-between">
         <div className="flex items-center space-x-4">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-sky-600 text-white font-bold text-base shadow-md shadow-sky-600/30">
-            PLN
-          </div>
+          <img
+            src="/assets/aistudio/Logo_PLN_67ac91e8.png"
+            alt="Logo Resmi PLN"
+            className="h-12 w-auto object-contain shrink-0 select-none"
+          />
           <div>
             <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center space-x-2">
               <span>Akses Super Admin Utama: fikiilham56@gmail.com</span>
@@ -121,7 +123,7 @@ export const ManagementUser: React.FC<Props> = ({
                       <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-sky-100 dark:bg-sky-950 border border-sky-300 dark:border-sky-500/30 text-xs text-sky-700 dark:text-sky-400 font-bold">
                         {u.name.substring(0, 2).toUpperCase()}
                       </div>
-                      <span>{u.name}</span>
+                      <span>{u.name.replace(/\s*\(Admin GMBL\)\s*/gi, "").trim()}</span>
                       {isCurrent && (
                         <span className="rounded-full bg-sky-100 dark:bg-sky-900/60 px-2 py-0.5 text-[9px] font-bold text-sky-700 dark:text-sky-300 border border-sky-300 dark:border-sky-500/30">
                           AKUN ANDA
